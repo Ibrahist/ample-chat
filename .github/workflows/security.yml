@@ -43,6 +43,6 @@ jobs:
         run: cargo install cargo-geiger --locked
       - name: Run Cargo Geiger Report
         run: |
-          cargo geiger --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat/Cargo.toml"
-          cargo geiger --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-server/Cargo.toml"
-          cargo geiger --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-proto/Cargo.toml"
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat/Cargo.toml"
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-server/Cargo.toml"
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-proto/Cargo.toml"
