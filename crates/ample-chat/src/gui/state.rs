@@ -272,7 +272,9 @@ mod tests {
         assert!(state.connected);
         assert_eq!(state.status, "Connected");
 
-        state.handle_event(ClientEvent::Disconnected("Reconnecting in 2s...".to_string()));
+        state.handle_event(ClientEvent::Disconnected(
+            "Reconnecting in 2s...".to_string(),
+        ));
         assert!(!state.connected);
         assert_eq!(state.status, "Disconnected (Reconnecting in 2s...)");
     }

@@ -376,9 +376,8 @@ impl GuiApp {
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
                     // Check for keyboard submit (Enter without Shift)
-                    let enter_pressed = ui.input_mut(|i| {
-                        i.consume_key(egui::Modifiers::NONE, egui::Key::Enter)
-                    });
+                    let enter_pressed =
+                        ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter));
 
                     let input_edit = egui::TextEdit::multiline(&mut self.state.input)
                         .hint_text("Type a message... (Enter to send, Shift+Enter for newline)")

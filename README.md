@@ -271,7 +271,26 @@ docker run -it --rm \
 
 ### 2️⃣ Connect to a Chat Room
 
-Join an active room:
+#### 🖥️ Desktop GUI Client (egui / eframe)
+
+Launch the native graphical client:
+
+```bash
+cargo run --release --features gui --bin ample-chat-gui
+```
+
+The GUI offers:
+- **Login screen:** Server host, port, username, masked password input, TLS toggle, and inline progress/error reporting.
+- **Pre-filled password:** Supports `AMPLE_CHAT_PASSWORD` environment variable without saving anything to disk.
+- **Chat screen:** Scrollable message backlog with auto-scroll, distinct styling for own messages vs other peers, timestamp display, and explicit formatting for notices and decryption failures.
+- **Online users panel:** Real-time user roster updating upon joins and leaves.
+- **Security indicators:** Clear visual status for connection state and prominent warnings when running over plaintext transport.
+- **Input controls:** Press `Enter` to send, `Shift+Enter` to insert a newline, or click the Send button.
+- **RAM-only security:** Persistence is completely disabled. Disconnecting or closing the window immediately zeroizes passwords, session keys, and in-memory chat history.
+
+#### 💻 Terminal TUI Client (ratatui)
+
+Join an active room from your terminal:
 
 ```bash
 # Interactive password prompt
