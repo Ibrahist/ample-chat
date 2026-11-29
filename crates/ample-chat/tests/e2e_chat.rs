@@ -186,3 +186,103 @@ async fn test_e2e_multi_client_chat_and_wrong_password() {
     let _ = shutdown_tx.send(());
     let _ = server_handle.await;
 }
+
+#[tokio::test]
+async fn test_e2e_shared_connect_and_gui_flow() {
+    let room_password = "shared-connect-room-secret-99";
+
+    // 1. Bind to ephemeral port
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("bind ephemeral port");
+    let port = listener.local_addr().expect("local addr").port();
+
+    let (shutdown_tx, shutdown_rx) = oneshot::channel();
+    let config = ServerConfig::new("127.0.0.1", port, room_password);
+
+    let server_handle = tokio::spawn(async move {
+        run_server_with_listener(listener, config, Some(shutdown_rx))
+            .await
+            .expect("server runs");
+    });
+
+    tokio::time::sleep(Duration::from_millis(50)).await;
+
+    // 2. Connect Alice using shared client::connect
+    let mut alice_conn =
+        ample_chat::client::connect("127.0.0.1", port, "alice", room_password, false)
+            .await
+            .expect("Alice connects");
+
+    // Alice receives Connected
+    let alice_evt1 = alice_conn.event_rx.recv().await.expect("alice event");
+    assert!(matches!(
+        alice_evt1,
+        ample_chat::client::ClientEvent::Connected
+    ));
+
+    // 3. Connect Bob using shared client::connect
+    let mut bob_conn = ample_chat::client::connect("127.0.0.1", port, "bob", room_password, false)
+        .await
+        .expect("Bob connects");
+
+    let bob_evt1 = bob_conn.event_rx.recv().await.expect("bob event");
+    assert!(matches!(
+        bob_evt1,
+        ample_chat::client::ClientEvent::Connected
+    ));
+
+    #[cfg(feature = "gui")]
+    {
+        use ample_chat::gui::{GuiState, Screen};
+
+        let mut alice_gui = GuiState::new();
+        alice_gui.username = "alice".to_string();
+        alice_gui.on_connection_success();
+        assert_eq!(alice_gui.screen, Screen::Chat);
+
+        let mut bob_gui = GuiState::new();
+        bob_gui.username = "bob".to_string();
+        bob_gui.on_connection_success();
+        assert_eq!(bob_gui.screen, Screen::Chat);
+
+        // Alice sends message via GUI submit
+        alice_gui.input = "Hello Bob from GUI state!".to_string();
+        let text_to_send = alice_gui.submit_input().expect("has input");
+        alice_conn
+            .outgoing_tx
+            .send(text_to_send)
+            .await
+            .expect("send outgoing");
+
+        // Bob receives message
+        let mut got_msg = false;
+        for _ in 0..5 {
+            if let Some(evt) = bob_conn.event_rx.recv().await {
+                if let ample_chat::client::ClientEvent::MessageReceived(ref msg) = evt {
+                    if msg.sender == "alice" && msg.content == "Hello Bob from GUI state!" {
+                        bob_gui.handle_event(evt);
+                        got_msg = true;
+                        break;
+                    }
+                }
+                bob_gui.handle_event(evt);
+            }
+        }
+        assert!(got_msg, "Bob must receive Alice's message in GUI state");
+        assert_eq!(bob_gui.messages.len(), 1);
+        assert_eq!(bob_gui.messages[0].content, "Hello Bob from GUI state!");
+        assert!(!bob_gui.messages[0].failed);
+
+        // Bob disconnects cleanly
+        bob_gui.disconnect();
+        assert_eq!(bob_gui.screen, Screen::Login);
+        assert!(bob_gui.messages.is_empty());
+    }
+
+    // Clean up
+    alice_conn.ws_handle.abort();
+    bob_conn.ws_handle.abort();
+    let _ = shutdown_tx.send(());
+    let _ = server_handle.await;
+}

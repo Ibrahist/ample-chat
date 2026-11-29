@@ -41,3 +41,8 @@ gui = ["dep:eframe"]
 name = "ample-chat"
 path = "src/main.rs"
 required-features = ["tui"]
+
+[[bin]]
+name = "ample-chat-gui"
+path = "src/gui_main.rs"
+required-features = ["gui"]
