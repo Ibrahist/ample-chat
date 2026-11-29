@@ -19,6 +19,8 @@ pub struct GuiApp {
 
     event_rx: std::sync::mpsc::Receiver<ClientEvent>,
     event_tx: std::sync::mpsc::Sender<ClientEvent>,
+
+    icon_texture: Option<egui::TextureHandle>,
 }
 
 impl Drop for GuiApp {
@@ -43,6 +45,7 @@ impl GuiApp {
             connect_result_rx,
             event_tx,
             event_rx,
+            icon_texture: None,
         }
     }
 
@@ -142,11 +145,27 @@ impl GuiApp {
         }
     }
 
+    fn get_icon_texture(&mut self, ctx: &egui::Context) -> &egui::TextureHandle {
+        self.icon_texture.get_or_insert_with(|| {
+            let icon_data = eframe::icon_data::from_png_bytes(crate::gui::APP_ICON_PNG)
+                .expect("valid app icon");
+            let color_image = egui::ColorImage::from_rgba_unmultiplied(
+                [icon_data.width as usize, icon_data.height as usize],
+                &icon_data.rgba,
+            );
+            ctx.load_texture("app_icon", color_image, Default::default())
+        })
+    }
+
     /// Renders the login screen.
     fn render_login_screen(&mut self, ctx: &egui::Context) {
+        let icon_tex = self.get_icon_texture(ctx).clone();
+
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.vertical_centered(|ui| {
-                ui.add_space(40.0);
+                ui.add_space(30.0);
+                ui.add(egui::Image::new(&icon_tex).fit_to_exact_size(Vec2::new(72.0, 72.0)));
+                ui.add_space(10.0);
                 ui.heading(
                     RichText::new("ample-chat")
                         .size(28.0)
@@ -277,6 +296,8 @@ impl GuiApp {
 
     /// Renders the chat screen.
     fn render_chat_screen(&mut self, ctx: &egui::Context) {
+        let icon_tex = self.get_icon_texture(ctx).clone();
+
         // 1. Top Header Panel
         egui::TopBottomPanel::top("header_panel")
             .frame(
@@ -286,6 +307,7 @@ impl GuiApp {
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
+                    ui.add(egui::Image::new(&icon_tex).fit_to_exact_size(Vec2::new(20.0, 20.0)));
                     ui.label(
                         RichText::new("ample-chat")
                             .color(Color32::from_rgb(0, 200, 255))

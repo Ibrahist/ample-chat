@@ -1,4 +1,5 @@
 <p align="center">
+  <img src="assets/ample-chat-app-icon-light.svg" width="128" height="128" alt="ample-chat app icon"><br>
   <h1 align="center">🔐 ample-chat</h1>
 </p>
 
