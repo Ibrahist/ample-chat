@@ -897,6 +897,96 @@
       line-height: 1.5;
     }
 
+    /* Platform Guide Section */
+    section.platform-guide {
+      padding: 90px 0;
+      background: rgba(14, 21, 36, 0.45);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .platform-tabs {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .platform-tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .platform-tab-btn:hover {
+      border-color: rgba(0, 200, 255, 0.4);
+      color: var(--text-main);
+    }
+
+    .platform-tab-btn.active {
+      background: var(--bg-surface-elevated);
+      color: var(--brand-cyan);
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 20px var(--brand-cyan-glow);
+    }
+
+    .platform-pane {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      backdrop-filter: blur(14px);
+    }
+
+    .platform-pane.active {
+      display: block;
+    }
+
+    .guide-callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin: 16px 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .callout-info {
+      background: rgba(0, 200, 255, 0.08);
+      border: 1px solid rgba(0, 200, 255, 0.25);
+      color: #BAE6FD;
+    }
+
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #FDE68A;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--brand-green-bright);
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-right: 8px;
+    }
+
     /* Footer */
     footer.site-footer {
       border-top: 1px solid var(--border-subtle);
@@ -970,9 +1060,9 @@
         <a href="#features">Features</a>
         <a href="#crypto">Cryptography</a>
         <a href="#threat-model">Threat Model</a>
-        <a href="#interfaces">GUI & TUI</a>
+        <a href="#platform-guide">Platform Guide</a>
         <a href="#downloads">Downloads</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#controls">Controls</a>
       </nav>
 
       <div class="nav-actions">
@@ -1441,64 +1531,312 @@
     </div>
   </section>
 
-  <!-- Quickstart Guide -->
-  <section class="quickstart" id="quickstart" style="padding: 90px 0;">
+  <!-- Complete Platform Guide -->
+  <section class="platform-guide" id="platform-guide">
     <div class="container">
       <div class="section-title-wrap">
-        <span class="section-eyebrow">Getting Started</span>
-        <h2 class="section-title">Run in 2 Simple Steps</h2>
-        <p class="section-desc">Host an ephemeral chat relay or connect instantly from desktop or terminal.</p>
+        <span class="section-eyebrow">Cross-Platform Run Guide</span>
+        <h2 class="section-title">Install & Run on Any Operating System</h2>
+        <p class="section-desc">
+          Step-by-step instructions for Windows, macOS, Linux, and Docker deployment.
+        </p>
       </div>
 
-      <div style="max-width: 820px; margin: 0 auto;">
-        <!-- Step 1 -->
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">1. Start the Relay Server</h3>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
-          Runs the in-memory WebSocket broker on port 8000. It prompts interactively for the room password:
+      <div class="platform-tabs">
+        <button class="platform-tab-btn active" id="btn-plat-win" onclick="switchPlatform('win')">
+          🪟 Windows (10/11)
+        </button>
+        <button class="platform-tab-btn" id="btn-plat-mac" onclick="switchPlatform('mac')">
+          🍎 macOS (Apple Silicon / Intel)
+        </button>
+        <button class="platform-tab-btn" id="btn-plat-linux" onclick="switchPlatform('linux')">
+          🐧 Linux (Ubuntu, Fedora, Arch)
+        </button>
+        <button class="platform-tab-btn" id="btn-plat-docker" onclick="switchPlatform('docker')">
+          🐳 Docker & TLS Production
+        </button>
+      </div>
+
+      <!-- Windows Pane -->
+      <div class="platform-pane active" id="pane-plat-win">
+        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
+          🪟 Windows Setup (x86_64)
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Includes both <code>ample-chat-gui.exe</code> (desktop client with embedded application icon) and <code>ample-chat.exe</code> (relay server & terminal client).
         </p>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-bottom: 8px;">Option 1: Pre-built Release Binary (Recommended)</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>PowerShell</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body"># 1. Download & extract archive
+Expand-Archive -Path .\ample-chat-0.1.0-x86_64-pc-windows-msvc.zip -DestinationPath .\ample-chat
+cd .\ample-chat\ample-chat-0.1.0-x86_64-pc-windows-msvc
+
+# 2. Launch the Desktop GUI Client (displays native app icon)
+.\ample-chat-gui.exe
+
+# 3. Or Host a Chat Room (Relay Server)
+.\ample-chat.exe serve 0.0.0.0 8000
+
+# 4. Or Connect via Terminal TUI
+.\ample-chat.exe connect 127.0.0.1 8000 alice</pre>
+        </div>
+
+        <div class="guide-callout callout-info">
+          <strong>💡 Windows SmartScreen Note:</strong> If Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>. This prompt occurs for newly signed open-source releases.
+        </div>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build From Source with Cargo</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>PowerShell</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body">git clone https://github.com/Ibrahist/ample-chat-gui.git
+cd ample-chat-gui
+cargo run --release --features gui --bin ample-chat-gui</pre>
+        </div>
+      </div>
+
+      <!-- macOS Pane -->
+      <div class="platform-pane" id="pane-plat-mac">
+        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
+          🍎 macOS Setup (Apple Silicon M1–M4 & Intel)
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Native hardware-accelerated GUI via Metal and terminal TUI client.
+        </p>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-bottom: 8px;">Option 1: Pre-built Release Binary</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>Terminal (zsh / bash)</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body"># 1. Extract tarball
+tar -xzf ample-chat-0.1.0-*-apple-darwin.tar.gz
+cd ample-chat-0.1.0-*-apple-darwin
+
+# 2. Clear Gatekeeper quarantine attribute
+xattr -d com.apple.quarantine ample-chat*
+chmod +x ample-chat*
+
+# 3. Launch Desktop GUI Client
+./ample-chat-gui
+
+# 4. Or Host a Chat Room / Connect via TUI
+./ample-chat serve 0.0.0.0 8000
+./ample-chat connect 127.0.0.1 8000 alice</pre>
+        </div>
+
+        <div class="guide-callout callout-info">
+          <strong>🍎 macOS Gatekeeper:</strong> The <code>xattr -d com.apple.quarantine</code> command allows binaries downloaded from GitHub Releases to run smoothly without security prompt blocks.
+        </div>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build From Source on macOS</h4>
         <div class="code-box">
           <div class="code-header">
             <span>Terminal</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
           </div>
-          <pre class="code-body">ample-chat serve 0.0.0.0 8000</pre>
-        </div>
-
-        <!-- Step 2 -->
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-top: 36px; margin-bottom: 8px;">2. Launch Client</h3>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
-          Connect using either the graphical client or the terminal UI:
-        </p>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-          <div class="code-box" style="margin: 0;">
-            <div class="code-header">
-              <span>Desktop GUI</span>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            </div>
-            <pre class="code-body">ample-chat-gui</pre>
-          </div>
-
-          <div class="code-box" style="margin: 0;">
-            <div class="code-header">
-              <span>Terminal TUI</span>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            </div>
-            <pre class="code-body">ample-chat connect 127.0.0.1 8000 alice</pre>
-          </div>
-        </div>
-
-        <!-- Build from Source -->
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-top: 36px; margin-bottom: 8px;">Compile From Source (Cargo)</h3>
-        <div class="code-box">
-          <div class="code-header">
-            <span>Bash / PowerShell</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          </div>
           <pre class="code-body">git clone https://github.com/Ibrahist/ample-chat-gui.git
 cd ample-chat-gui
-cargo build --release --all-features</pre>
+cargo build --release --all-features
+./target/release/ample-chat-gui</pre>
         </div>
+      </div>
+
+      <!-- Linux Pane -->
+      <div class="platform-pane" id="pane-plat-linux">
+        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
+          🐧 Linux Setup (Ubuntu, Debian, Fedora, Arch, Alpine)
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Includes statically linked Musl binaries for universal compatibility across any Linux distribution.
+        </p>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-bottom: 8px;">Option 1: Static Musl Pre-built Binary</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>Bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body"># 1. Extract archive & make executable
+tar -xzf ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz
+cd ample-chat-0.1.0-x86_64-unknown-linux-musl
+chmod +x ample-chat*
+
+# 2. Host a room
+./ample-chat serve 0.0.0.0 8000
+
+# 3. Connect via terminal client
+./ample-chat connect 127.0.0.1 8000 alice</pre>
+        </div>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build GUI from Source on Linux (Wayland & X11)</h4>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px;">
+          Install graphical development libraries for your distribution before compiling the GUI:
+        </p>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>Package Manager Commands</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body"># Ubuntu / Debian
+sudo apt-get update && sudo apt-get install -y libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxinerama-dev libgl1-mesa-dev libwayland-dev libxkbcommon-dev
+
+# Fedora / RHEL
+sudo dnf install -y libX11-devel libXcursor-devel libXrandr-devel libXi-devel libXinerama-devel mesa-libGL-devel wayland-devel libxkbcommon-devel
+
+# Arch Linux
+sudo pacman -S --needed libx11 libxcursor libxrandr libxi libxinerama mesa wayland libxkbcommon
+
+# Build & Run GUI
+cargo run --release --features gui --bin ample-chat-gui</pre>
+        </div>
+      </div>
+
+      <!-- Docker & TLS Pane -->
+      <div class="platform-pane" id="pane-plat-docker">
+        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
+          🐳 Docker & Production TLS Setup
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Run the ephemeral relay broker in containers or configure hardened TLS transport.
+        </p>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-bottom: 8px;">Docker Container Execution</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>Docker CLI</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body">docker run -it --rm \
+  -p 8000:8000 \
+  -e AMPLE_CHAT_PASSWORD="my-super-secret-room-password" \
+  ghcr.io/ample-chat/ample-chat:latest</pre>
+        </div>
+
+        <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Production TLS Setup</h4>
+        <div class="code-box">
+          <div class="code-header">
+            <span>OpenSSL & Server Launch</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="code-body"># Generate self-signed test certificate (or use Let's Encrypt)
+openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
+
+# Start relay server with TLS
+ample-chat serve 0.0.0.0 8443 --cert cert.pem --key key.pem
+
+# Connect client securely over TLS
+ample-chat connect mychat.example.com 8443 alice --tls</pre>
+        </div>
+
+        <div class="guide-callout callout-warn">
+          <strong>⚠️ Plaintext Transport Warning:</strong> When operating without <code>--tls</code> on public or untrusted networks, eavesdroppers can inspect SRP public ephemerals. Always use TLS in untrusted environments.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls & Shortcuts Section -->
+  <section class="controls-section" id="controls" style="padding: 90px 0; border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Client Reference</span>
+        <h2 class="section-title">Interface Controls & Shortcuts</h2>
+        <p class="section-desc">Keybindings and feature flags for desktop and terminal clients.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 36px;">
+        <div class="table-card">
+          <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--brand-cyan); border-bottom: 1px solid var(--border-subtle);">
+            🖥️ Desktop GUI Client (ample-chat-gui)
+          </div>
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <td><code>Enter</code> (or click <strong>Send</strong>)</td>
+                <td>💬 Broadcast encrypted message</td>
+              </tr>
+              <tr>
+                <td><code>Shift + Enter</code></td>
+                <td>↵ Insert newline in input box</td>
+              </tr>
+              <tr>
+                <td><strong>Disconnect</strong> button</td>
+                <td>🧹 Disconnect & wipe keys, password & chat history from RAM</td>
+              </tr>
+              <tr>
+                <td>Close Window (<code>✕</code>)</td>
+                <td>🚪 Clean exit: drops session, wipes all secrets</td>
+              </tr>
+              <tr>
+                <td><strong>Use TLS</strong> toggle</td>
+                <td>🔒 Toggle encrypted HTTPS / WSS transport with instant indicator</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--brand-green-bright); border-bottom: 1px solid var(--border-subtle);">
+            💻 Terminal TUI Client (ample-chat connect)
+          </div>
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <td><code>Enter</code></td>
+                <td>💬 Send message</td>
+              </tr>
+              <tr>
+                <td><code>Esc</code></td>
+                <td>🚪 Quit immediately</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl + C</code></td>
+                <td>🧹 Clean termination with instant memory zeroization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature Flags Table -->
+      <div class="table-card">
+        <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--text-main); border-bottom: 1px solid var(--border-subtle);">
+          🎛️ Cargo Build Feature Flags
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature Flag</th>
+              <th>Default</th>
+              <th>Binaries Enabled</th>
+              <th>Included Dependencies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>tui</code></td>
+              <td><span class="badge-check">Yes</span></td>
+              <td><code>ample-chat</code> (Terminal TUI + Relay Server)</td>
+              <td><code>ratatui</code>, <code>crossterm</code></td>
+            </tr>
+            <tr>
+              <td><code>gui</code></td>
+              <td><span class="badge-cross">No</span></td>
+              <td><code>ample-chat-gui</code> (Native Desktop GUI)</td>
+              <td><code>eframe</code>, <code>egui</code> (persistence disabled)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -1530,10 +1868,10 @@ cargo build --release --all-features</pre>
         <div class="footer-col">
           <h5>Clients</h5>
           <ul>
-            <li><a href="#interfaces">Native Desktop GUI</a></li>
-            <li><a href="#interfaces">Terminal TUI</a></li>
+            <li><a href="#platform-guide">Platform Guide</a></li>
+            <li><a href="#controls">Interface Controls</a></li>
             <li><a href="#downloads">Release Binaries</a></li>
-            <li><a href="#quickstart">Docker Setup</a></li>
+            <li><a href="#platform-guide">Docker & TLS</a></li>
           </ul>
         </div>
 
@@ -1588,6 +1926,23 @@ cargo build --release --all-features</pre>
           btn.style.borderColor = '';
           btn.style.color = '';
         }, 2000);
+      });
+    }
+
+    function switchPlatform(os) {
+      const platforms = ['win', 'mac', 'linux', 'docker'];
+      platforms.forEach(p => {
+        const btn = document.getElementById('btn-plat-' + p);
+        const pane = document.getElementById('pane-plat-' + p);
+        if (btn && pane) {
+          if (p === os) {
+            btn.classList.add('active');
+            pane.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+            pane.classList.remove('active');
+          }
+        }
       });
     }
   </script>
