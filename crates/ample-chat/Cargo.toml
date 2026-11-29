@@ -19,8 +19,8 @@ anyhow.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 clap = { version = "4.5", features = ["derive", "env"] }
-ratatui = "0.28"
-crossterm = { version = "0.28", features = ["event-stream"] }
+ratatui = { version = "0.28", optional = true }
+crossterm = { version = "0.28", features = ["event-stream"], optional = true }
 tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 rpassword = "7.3"
@@ -30,7 +30,14 @@ base64.workspace = true
 chrono.workspace = true
 rand.workspace = true
 futures-util = "0.3"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"], optional = true }
+
+[features]
+default = ["tui"]
+tui = ["dep:ratatui", "dep:crossterm"]
+gui = ["dep:eframe"]
 
 [[bin]]
 name = "ample-chat"
 path = "src/main.rs"
+required-features = ["tui"]
