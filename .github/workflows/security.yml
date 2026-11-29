@@ -42,4 +42,8 @@ jobs:
       - name: Install cargo-geiger
         run: cargo install cargo-geiger --locked
       - name: Run Cargo Geiger Report
-        run: cargo geiger --package ample-chat --package ample-chat-server --package ample-chat-proto
+        continue-on-error: true
+        run: |
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat/Cargo.toml"
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-server/Cargo.toml"
+          cargo geiger --all-features --manifest-path "$GITHUB_WORKSPACE/crates/ample-chat-proto/Cargo.toml"

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Encrypted, RAM-only terminal chat.</b><br>
+  <b>Encrypted, RAM-only desktop and terminal chat.</b><br>
   No disks. No databases. No logs. Zero-knowledge authentication.
 </p>
 
@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM-red?style=for-the-badge&logo=letsencrypt" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/Authentication-SRP--6a-blue?style=for-the-badge" alt="SRP-6a">
   <img src="https://img.shields.io/badge/Memory-RAM--Only-purple?style=for-the-badge" alt="RAM Only">
+  <img src="https://img.shields.io/badge/GUI-egui%20%2F%20eframe-blueviolet?style=for-the-badge" alt="egui GUI">
+  <img src="https://img.shields.io/badge/TUI-ratatui-green?style=for-the-badge" alt="ratatui TUI">
 </p>
 
 <p align="center">
@@ -39,7 +41,7 @@
 
 > **Privacy-first • High-performance • End-to-end encrypted • Zero persistence**
 
-`ample-chat` is a high-performance, memory-only terminal chat application written in **100% safe, idiomatic Rust**.
+`ample-chat` is a high-performance, memory-only chat application offering both a modern native desktop GUI (`egui`/`eframe`) and a terminal TUI (`ratatui`), written in **100% safe, idiomatic Rust**.
 
 ---
 
@@ -185,17 +187,18 @@ The original `cmd-chat` claimed to be "peer-to-peer / no central server". In tec
 
 ## 🔒 Security Improvements Over `cmd-chat`
 
-| 🔐 Feature              | 🐍 Original Python `cmd-chat`      | 🦀 Rust `ample-chat`                |
-| ----------------------- | ---------------------------------- | ----------------------------------- |
-| 🔑 Room Key Derivation  | Pure `HKDF(password, room_salt)`   | `Argon2id` + `HKDF-SHA256`          |
-| 🔐 Symmetric Cipher     | Fernet (AES-128-CBC + HMAC-SHA256) | AES-256-GCM                         |
-| 🛡️ Replay & Spoofing    | None                               | Monotonic counter + verified sender |
-| 🧠 Memory Safety        | Python memory management           | `zeroize` + `secrecy`               |
-| 🚫 Unsafe Code          | Dynamic Python runtime             | `#![forbid(unsafe_code)]`           |
-| ⏱️ Constant-time Checks | Standard equality                  | `subtle` constant-time verification |
-| 🔑 Credential Hygiene   | CLI password exposure              | Environment variable / hidden stdin |
-| 🚦 Abuse Controls       | Unlimited throughput               | Token-bucket rate limiting          |
-| 🔒 Transport Warnings   | Silent plaintext operation         | Loud runtime warnings without TLS   |
+| 🔐 Feature              | 🐍 Original Python `cmd-chat`      | 🦀 Rust `ample-chat`                                     |
+| ----------------------- | ---------------------------------- | -------------------------------------------------------- |
+| 🖥️ Client Interfaces    | CLI only                           | Desktop GUI (`egui`/`eframe`) & Terminal TUI (`ratatui`) |
+| 🔑 Room Key Derivation  | Pure `HKDF(password, room_salt)`   | `Argon2id` + `HKDF-SHA256`                               |
+| 🔐 Symmetric Cipher     | Fernet (AES-128-CBC + HMAC-SHA256) | AES-256-GCM                                              |
+| 🛡️ Replay & Spoofing    | None                               | Monotonic counter + verified sender                      |
+| 🧠 Memory Safety        | Python memory management           | `zeroize` + `secrecy`                                    |
+| 🚫 Unsafe Code          | Dynamic Python runtime             | `#![forbid(unsafe_code)]`                                |
+| ⏱️ Constant-time Checks | Standard equality                  | `subtle` constant-time verification                      |
+| 🔑 Credential Hygiene   | CLI password exposure              | Environment variable / hidden stdin                      |
+| 🚦 Abuse Controls       | Unlimited throughput               | Token-bucket rate limiting                               |
+| 🔒 Transport Warnings   | Silent plaintext operation         | Loud runtime warnings without TLS                        |
 
 ---
 
@@ -234,8 +237,23 @@ docker pull ghcr.io/ample-chat/ample-chat:latest
 ```bash
 git clone https://github.com/ample-chat/ample-chat.git
 cd ample-chat
+
+# Build default terminal client (ample-chat) and relay server:
 cargo build --release
+
+# Build the desktop GUI client (ample-chat-gui):
+cargo build --release --features gui --bin ample-chat-gui
+
+# Build all workspace binaries (server, TUI, and GUI):
+cargo build --release --all-features
 ```
+
+### 🎛️ Cargo Features
+
+| Feature | Default | Description |
+| ------- | :-----: | ----------- |
+| `tui`   | **Yes** | Enables the terminal UI client powered by `ratatui` and `crossterm`. |
+| `gui`   |   No    | Enables the native desktop GUI client powered by `egui` and `eframe` (persistence disabled). |
 
 ---
 
@@ -271,7 +289,26 @@ docker run -it --rm \
 
 ### 2️⃣ Connect to a Chat Room
 
-Join an active room:
+#### 🖥️ Desktop GUI Client (egui / eframe)
+
+Launch the native graphical client:
+
+```bash
+cargo run --release --features gui --bin ample-chat-gui
+```
+
+The GUI offers:
+- **Login screen:** Server host, port, username, masked password input, TLS toggle, and inline progress/error reporting.
+- **Pre-filled password:** Supports `AMPLE_CHAT_PASSWORD` environment variable without saving anything to disk.
+- **Chat screen:** Scrollable message backlog with auto-scroll, distinct styling for own messages vs other peers, timestamp display, and explicit formatting for notices and decryption failures.
+- **Online users panel:** Real-time user roster updating upon joins and leaves.
+- **Security indicators:** Clear visual status for connection state and prominent warnings when running over plaintext transport.
+- **Input controls:** Press `Enter` to send, `Shift+Enter` to insert a newline, or click the Send button.
+- **RAM-only security:** Persistence is completely disabled. Disconnecting or closing the window immediately zeroizes passwords, session keys, and in-memory chat history.
+
+#### 💻 Terminal TUI Client (ratatui)
+
+Join an active room from your terminal:
 
 ```bash
 # Interactive password prompt
@@ -281,7 +318,18 @@ ample-chat connect 127.0.0.1 8000 alice
 ample-chat connect mychat.example.com 8443 alice --tls
 ```
 
-### 🎮 TUI Controls
+### 🎮 Client Controls
+
+#### 🖥️ Desktop GUI Client
+
+| Control | Action |
+| ------- | ------ |
+| `Enter` (or click `Send`) | 💬 Broadcast message |
+| `Shift + Enter` | ↵ Insert newline in input box |
+| `Disconnect` button / Close Window | 🧹 Disconnect and immediately zeroize keys, password & chat history from RAM |
+| `Use TLS` checkbox | 🔒 Toggle encrypted HTTPS / WSS transport with instant warning indicator |
+
+#### 💻 Terminal TUI Client
 
 | Key      | Action                                 |
 | -------- | -------------------------------------- |
@@ -371,5 +419,5 @@ This project is an independent Rust implementation inspired by and based on the 
 </p>
 
 <p align="center">
-  <sub>ample-chat — encrypted terminal communication without persistent storage.</sub>
+  <sub>ample-chat — encrypted desktop and terminal communication without persistent storage.</sub>
 </p>

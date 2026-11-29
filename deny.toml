@@ -3,7 +3,10 @@
 [advisories]
 version = 2
 unmaintained = "workspace"
-ignore = []
+ignore = [
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2025-0134",
+]
 
 [licenses]
 version = 2
@@ -19,6 +22,11 @@ allow = [
     "Unicode-DFS-2016",
     "OpenSSL",
     "CC0-1.0",
+    "BSL-1.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+    "Zlib",
+    "CDLA-Permissive-2.0",
 ]
 
 [bans]

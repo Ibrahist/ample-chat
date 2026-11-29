@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Native desktop GUI client using `egui` and `eframe` behind optional cargo feature `gui`.
+- Dedicated `ample-chat-gui` binary target (`--bin ample-chat-gui --features gui`).
+- Zeroized in-memory login and chat state (`GuiState`) completely decoupled from egui rendering.
+- Login screen with host, port, username, masked password input, TLS toggle, and inline error banner.
+- Real-time online user panel and scrollable message list with visual differentiation for self vs peer messages, decryption failures, and system notices.
+- Multiline message composer supporting `Enter` to send and `Shift+Enter` for multiline input.
+- Shared `client::connect` and `client::build_urls` abstractions in `ample_chat::client` reused across TUI, GUI, and tests without protocol or server changes.
+- Automated memory wipe and key zeroization upon disconnection and window closure.
+- Comprehensive unit and integration test coverage for GUI state transitions, event handling, and multi-client messaging.
+
 ## [0.1.0] - 2026-11-25
 
 ### Added
