@@ -5,13 +5,12 @@ pub mod ui;
 pub use app::App;
 pub use terminal::{init_terminal, restore_terminal};
 
-use std::{sync::Arc, time::Duration};
+use std::time::Duration;
 
 use crossterm::event::{Event, EventStream, KeyEventKind};
 use futures_util::StreamExt;
-use tokio::sync::mpsc;
 
-use crate::client::{authenticate, spawn_ws_client, ClientEvent};
+use crate::client::{self, ClientEvent, ConnectionHandle};
 
 /// Runs the client TUI application from start to finish.
 pub async fn run_client_tui(
@@ -21,11 +20,7 @@ pub async fn run_client_tui(
     password: &str,
     use_tls: bool,
 ) -> anyhow::Result<()> {
-    let scheme_http = if use_tls { "https" } else { "http" };
-    let scheme_ws = if use_tls { "wss" } else { "ws" };
-
-    let base_url = format!("{scheme_http}://{host}:{port}");
-    let ws_url = format!("{scheme_ws}://{host}:{port}");
+    let (base_url, _ws_url) = client::build_urls(host, port, use_tls);
 
     if !use_tls {
         eprintln!();
@@ -41,12 +36,14 @@ pub async fn run_client_tui(
     }
 
     eprintln!("Starting zero-knowledge SRP-6a handshake with {base_url}...");
-    let http_client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(15))
-        .build()?;
 
-    let session = match authenticate(&http_client, &base_url, username, password).await {
-        Ok(s) => s,
+    let ConnectionHandle {
+        session,
+        outgoing_tx,
+        mut event_rx,
+        ws_handle,
+    } = match client::connect(host, port, username, password, use_tls).await {
+        Ok(c) => c,
         Err(e) => {
             eprintln!("Authentication error: {e}");
             return Err(anyhow::anyhow!("Authentication failed: {e}"));
@@ -55,18 +52,12 @@ pub async fn run_client_tui(
 
     eprintln!(
         "✓ SRP authenticated successfully (User ID: {})",
-        &session.user_id[..8]
+        &session.user_id[..8.min(session.user_id.len())]
     );
 
     // Setup terminal
     let mut terminal = init_terminal()?;
     let mut app = App::new(username, use_tls);
-
-    let (outgoing_tx, outgoing_rx) = mpsc::channel::<String>(128);
-    let (event_tx, mut event_rx) = mpsc::channel::<ClientEvent>(128);
-
-    let session_arc = Arc::new(session);
-    let ws_handle = spawn_ws_client(ws_url, session_arc, outgoing_rx, event_tx);
 
     let mut event_stream = EventStream::new();
 
