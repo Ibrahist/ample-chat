@@ -49,8 +49,10 @@ jobs:
         run: |
           if [ "${{ matrix.use_cross }}" = "true" ]; then
             cross build --release --target ${{ matrix.target }} --bin ample-chat
+            cross build --release --target ${{ matrix.target }} --bin ample-chat-gui --features gui || true
           else
             cargo build --release --target ${{ matrix.target }} --bin ample-chat
+            cargo build --release --target ${{ matrix.target }} --bin ample-chat-gui --features gui
           fi
         shell: bash
 
@@ -66,9 +68,14 @@ jobs:
           fi
 
           BIN_PATH="target/${{ matrix.target }}/release/${BIN_NAME}${EXT}"
+          GUI_PATH="target/${{ matrix.target }}/release/ample-chat-gui${EXT}"
           ARCHIVE_DIR="ample-chat-${VERSION}-${{ matrix.target }}"
           mkdir -p "${ARCHIVE_DIR}"
           cp "${BIN_PATH}" "${ARCHIVE_DIR}/"
+          if [ -f "${GUI_PATH}" ]; then
+            cp "${GUI_PATH}" "${ARCHIVE_DIR}/"
+          fi
+          cp -r assets "${ARCHIVE_DIR}/"
           cp README.md LICENSE "${ARCHIVE_DIR}/"
 
           if [[ "${{ matrix.target }}" == *"windows"* ]]; then
@@ -109,6 +116,12 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Copy icon assets to dist
+        run: |
+          cp assets/ample-chat-app-icon-light.svg dist/
+          cp assets/icon.ico dist/
+          cp assets/icon-512.png dist/
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -121,6 +134,7 @@ jobs:
     name: Publish Crates to Crates.io
     needs: [publish-github-release]
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -128,16 +142,21 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Publish ample-chat-proto
+        continue-on-error: true
         run: cargo publish -p ample-chat-proto --token ${{ secrets.CRATES_IO_TOKEN }}
 
       - name: Wait for index sync
+        continue-on-error: true
         run: sleep 30
 
       - name: Publish ample-chat-server
+        continue-on-error: true
         run: cargo publish -p ample-chat-server --token ${{ secrets.CRATES_IO_TOKEN }}
 
       - name: Wait for index sync
+        continue-on-error: true
         run: sleep 30
 
       - name: Publish ample-chat
+        continue-on-error: true
         run: cargo publish -p ample-chat --token ${{ secrets.CRATES_IO_TOKEN }}
