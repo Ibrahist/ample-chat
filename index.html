@@ -1035,6 +1035,106 @@
       font-size: 0.82rem;
     }
 
+    /* Mobile Navigation & Hamburger */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 32px;
+      height: 22px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+
+    .hamburger-bar {
+      height: 2.5px;
+      width: 100%;
+      background-color: var(--text-main);
+      border-radius: 2px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .mobile-menu-btn.open .hamburger-bar:nth-child(1) {
+      transform: translateY(9.75px) rotate(45deg);
+    }
+
+    .mobile-menu-btn.open .hamburger-bar:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .mobile-menu-btn.open .hamburger-bar:nth-child(3) {
+      transform: translateY(-9.75px) rotate(-45deg);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(8, 12, 20, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 99;
+      padding: 24px;
+      overflow-y: auto;
+      border-bottom: 1px solid var(--border-subtle);
+      animation: fadeInDrawer 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeInDrawer {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .mobile-nav-link {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link:active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--brand-green-bright);
+      color: var(--brand-green-bright);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .hero h1 { font-size: 2.6rem; }
@@ -1042,6 +1142,54 @@
       .gui-main-layout { grid-template-columns: 1fr; }
       .gui-users-pane { display: none; }
       nav.main-nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .nav-gh-btn { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 62px; }
+      .brand { font-size: 1.1rem; gap: 8px; }
+      .brand img { width: 32px; height: 32px; }
+      .brand-tag { display: none; }
+      .nav-dl-btn { padding: 7px 12px; font-size: 0.8rem; }
+      .mobile-nav-drawer { top: 62px; padding: 18px 16px; }
+
+      .hero { padding: 48px 0 32px; }
+      .hero h1 { font-size: 2.1rem; line-height: 1.2; }
+      .hero p.lead { font-size: 1.05rem; margin-bottom: 24px; }
+      .hero-cta { flex-direction: column; width: 100%; gap: 12px; }
+      .hero-cta .btn { width: 100%; }
+      .hero-stats { gap: 8px; }
+      .stat-pill { font-size: 0.72rem; padding: 4px 8px; }
+
+      .preview-tabs { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+      .tab-buttons { width: 100%; justify-content: space-between; }
+      .tab-btn { flex: 1; justify-content: center; font-size: 0.74rem; padding: 6px 6px; }
+      .preview-body { padding: 12px; min-height: auto; }
+      .gui-main-layout { height: auto; }
+      .gui-messages { font-size: 0.8rem; }
+      .tui-mockup { font-size: 0.7rem; padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+      .section-title { font-size: 1.8rem; }
+      .section-desc { font-size: 0.95rem; }
+
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar-card { padding: 20px; }
+
+      .wire-box-row { grid-template-columns: 1fr; }
+
+      .platform-tabs { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+      .platform-tab-btn { flex-shrink: 0; padding: 8px 14px; font-size: 0.85rem; }
+      .platform-pane { padding: 20px 16px; }
+
+      .download-grid { grid-template-columns: 1fr; }
+      .download-card { padding: 18px; }
+
+      .table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.data-table { min-width: 480px; }
+
+      .footer-inner { flex-direction: column; gap: 24px; }
     }
   </style>
 </head>
@@ -1066,16 +1214,46 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/Ibrahist/ample-chat-gui" target="_blank" rel="noopener" class="btn btn-secondary">
+        <a href="https://github.com/Ibrahist/ample-chat-gui" target="_blank" rel="noopener" class="btn btn-secondary nav-gh-btn">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
           </svg>
-          GitHub
+          <span>GitHub</span>
         </a>
-        <a href="#downloads" class="btn btn-primary">
+        <a href="#downloads" class="btn btn-primary nav-dl-btn">
           Download v0.1.0
         </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <div class="mobile-drawer-inner">
+        <a href="#features" class="mobile-nav-link" onclick="closeMobileMenu()">⚡ Features</a>
+        <a href="#crypto" class="mobile-nav-link" onclick="closeMobileMenu()">🛡️ Cryptography</a>
+        <a href="#threat-model" class="mobile-nav-link" onclick="closeMobileMenu()">👁️ Threat Model</a>
+        <a href="#platform-guide" class="mobile-nav-link" onclick="closeMobileMenu()">📦 Platform Guide</a>
+        <a href="#downloads" class="mobile-nav-link" onclick="closeMobileMenu()">📥 Downloads</a>
+        <a href="#controls" class="mobile-nav-link" onclick="closeMobileMenu()">🎮 Interface Controls</a>
+
+        <div class="mobile-drawer-actions">
+          <a href="#downloads" class="btn btn-primary" onclick="closeMobileMenu()" style="width: 100%;">
+            Download v0.1.0 Binaries
+          </a>
+          <a href="https://github.com/Ibrahist/ample-chat-gui" target="_blank" rel="noopener" class="btn btn-secondary" onclick="closeMobileMenu()" style="width: 100%;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+    </div>
     </div>
   </header>
 
@@ -1945,6 +2123,37 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
         }
       });
     }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (drawer && btn) {
+        drawer.classList.toggle('open');
+        btn.classList.toggle('open');
+        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+      }
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (drawer) drawer.classList.remove('open');
+      if (btn) btn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Auto-close drawer on desktop resize or Escape key
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileMenu();
+      }
+    });
   </script>
 </body>
 </html>
