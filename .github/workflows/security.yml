@@ -42,4 +42,7 @@ jobs:
       - name: Install cargo-geiger
         run: cargo install cargo-geiger --locked
       - name: Run Cargo Geiger Report
-        run: cargo geiger --package ample-chat --package ample-chat-server --package ample-chat-proto
+        run: |
+          cargo geiger --manifest-path crates/ample-chat/Cargo.toml
+          cargo geiger --manifest-path crates/ample-chat-server/Cargo.toml
+          cargo geiger --manifest-path crates/ample-chat-proto/Cargo.toml
