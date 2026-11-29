@@ -203,140 +203,287 @@ The original `cmd-chat` claimed to be "peer-to-peer / no central server". In tec
 
 ---
 
-## 📦 Installation
+## 📦 Complete Platform Guide: Install & Run
 
-### 📥 From Prebuilt Release Binaries
-
-Download the pre-compiled binary for your architecture from the **GitHub Releases** page:
-
-- 🐧 Linux — x86_64, aarch64
-- 🍎 macOS — x86_64, Apple Silicon aarch64
-- 🪟 Windows — x86_64 msvc
-
-```bash
-tar -xzf ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz
-
-chmod +x ample-chat-0.1.0-x86_64-unknown-linux-musl/ample-chat
-
-sudo mv ample-chat-0.1.0-x86_64-unknown-linux-musl/ample-chat /usr/local/bin/
-```
-
-### 🦀 Via Cargo
-
-```bash
-cargo install ample-chat
-```
-
-### 🐳 Via Docker
-
-```bash
-docker pull ghcr.io/ample-chat/ample-chat:latest
-```
-
-### 🛠️ Building From Source
-
-```bash
-git clone https://github.com/ample-chat/ample-chat.git
-cd ample-chat
-
-# Build default terminal client (ample-chat) and relay server:
-cargo build --release
-
-# Build the desktop GUI client (ample-chat-gui):
-cargo build --release --features gui --bin ample-chat-gui
-
-# Build all workspace binaries (server, TUI, and GUI):
-cargo build --release --all-features
-```
-
-### 🎛️ Cargo Features
-
-| Feature | Default | Description |
-| ------- | :-----: | ----------- |
-| `tui`   | **Yes** | Enables the terminal UI client powered by `ratatui` and `crossterm`. |
-| `gui`   |   No    | Enables the native desktop GUI client powered by `egui` and `eframe` (persistence disabled). |
+`ample-chat` provides two distinct binaries:
+1. **`ample-chat`**: The core binary containing the in-memory **Relay Server** (`serve`) and the keyboard-driven **Terminal TUI Client** (`connect`).
+2. **`ample-chat-gui`**: The native, hardware-accelerated **Desktop GUI Client** with embedded application iconography and zero-persistence RAM security.
 
 ---
 
-## 🚀 Usage
+### 🪟 Windows (10 / 11 / Windows Server)
 
-### 1️⃣ Host a Chat Room
+#### Option 1: Pre-built Release Binary (Fastest)
 
-Start the relay server:
+1. Download **[`ample-chat-0.1.0-x86_64-pc-windows-msvc.zip`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-pc-windows-msvc.zip)** from GitHub Releases.
+2. Extract the archive in PowerShell or File Explorer:
+   ```powershell
+   Expand-Archive -Path .\ample-chat-0.1.0-x86_64-pc-windows-msvc.zip -DestinationPath .\ample-chat
+   cd .\ample-chat\ample-chat-0.1.0-x86_64-pc-windows-msvc
+   ```
+3. **Run the Desktop GUI:**
+   - Double-click `ample-chat-gui.exe` in File Explorer (displays the native green chat bubble app icon).
+   - Or launch from PowerShell / Command Prompt:
+     ```powershell
+     .\ample-chat-gui.exe
+     ```
+   > [!NOTE]
+   > If Windows SmartScreen appears ("Windows protected your PC"), click **More info** → **Run anyway**. This prompt occurs for unsigned open-source binaries.
 
-```bash
-# Interactive password prompt
-# Recommended — doesn't appear in shell history
-ample-chat serve 0.0.0.0 8000
+4. **Host a Chat Room (Relay Server):**
+   ```powershell
+   .\ample-chat.exe serve 0.0.0.0 8000
+   ```
+   Enter your room password when prompted.
 
-# Or via environment variable
-export AMPLE_CHAT_PASSWORD="my-super-secret-room-password"
-ample-chat serve 0.0.0.0 8000
+5. **Connect via Terminal TUI:**
+   ```powershell
+   .\ample-chat.exe connect 127.0.0.1 8000 alice
+   ```
 
-# Or with TLS certificates enabled
-ample-chat serve 0.0.0.0 8443 \
-  --cert /path/to/cert.pem \
-  --key /path/to/key.pem
+#### Option 2: Build From Source with Cargo
+
+Requires the [Rust toolchain](https://rustup.rs/) (MSVC build tools):
+```powershell
+# Clone the repository
+git clone https://github.com/Ibrahist/ample-chat-gui.git
+cd ample-chat-gui
+
+# Run the Desktop GUI
+cargo run --release --features gui --bin ample-chat-gui
+
+# Host a room
+cargo run --release --bin ample-chat -- serve 0.0.0.0 8000
+
+# Connect via Terminal TUI
+cargo run --release --bin ample-chat -- connect 127.0.0.1 8000 alice
 ```
 
-### 🐳 Using Docker
+---
+
+### 🍎 macOS (Apple Silicon M1–M4 & Intel x86_64)
+
+#### Option 1: Pre-built Release Binary
+
+1. Download the archive matching your Mac's CPU architecture:
+   - **Apple Silicon (M1/M2/M3/M4):** [`ample-chat-0.1.0-aarch64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-aarch64-apple-darwin.tar.gz)
+   - **Intel x86_64:** [`ample-chat-0.1.0-x86_64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-apple-darwin.tar.gz)
+
+2. Extract and clear the macOS Gatekeeper quarantine flag:
+   ```bash
+   # Extract the archive
+   tar -xzf ample-chat-0.1.0-*-apple-darwin.tar.gz
+   cd ample-chat-0.1.0-*-apple-darwin
+
+   # Clear Gatekeeper quarantine attribute
+   xattr -d com.apple.quarantine ample-chat*
+   chmod +x ample-chat*
+   ```
+
+3. **Run the Desktop GUI Client:**
+   ```bash
+   ./ample-chat-gui
+   ```
+
+4. **Host a Chat Room (Relay Server):**
+   ```bash
+   ./ample-chat serve 0.0.0.0 8000
+   ```
+
+5. **Connect via Terminal TUI:**
+   ```bash
+   ./ample-chat connect 127.0.0.1 8000 alice
+   ```
+
+6. *(Optional)* Install system-wide:
+   ```bash
+   sudo cp ample-chat ample-chat-gui /usr/local/bin/
+   ```
+
+#### Option 2: Build From Source on macOS
 
 ```bash
-docker run -it --rm \
-  -p 8000:8000 \
-  -e AMPLE_CHAT_PASSWORD="secret" \
-  ghcr.io/ample-chat/ample-chat:latest
+git clone https://github.com/Ibrahist/ample-chat-gui.git
+cd ample-chat-gui
+
+# Build all binaries
+cargo build --release --all-features
+
+# Run the GUI
+./target/release/ample-chat-gui
 ```
 
-### 2️⃣ Connect to a Chat Room
+---
 
-#### 🖥️ Desktop GUI Client (egui / eframe)
+### 🐧 Linux (Ubuntu, Debian, Fedora, Arch, Alpine, etc.)
 
-Launch the native graphical client:
+`ample-chat` provides statically linked **Musl** binaries that run on virtually any Linux distribution without glibc version conflicts.
 
+#### Option 1: Pre-built Static Musl Binary
+
+1. Download the archive for your architecture:
+   - **x86_64:** [`ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz)
+   - **ARM64 (aarch64):** [`ample-chat-0.1.0-aarch64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-aarch64-unknown-linux-musl.tar.gz)
+
+2. Extract and make executable:
+   ```bash
+   tar -xzf ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz
+   cd ample-chat-0.1.0-x86_64-unknown-linux-musl
+   chmod +x ample-chat*
+   ```
+
+3. **Host a Chat Room:**
+   ```bash
+   ./ample-chat serve 0.0.0.0 8000
+   ```
+
+4. **Connect via Terminal TUI Client:**
+   ```bash
+   ./ample-chat connect 127.0.0.1 8000 alice
+   ```
+
+5. *(Optional)* Install to system path:
+   ```bash
+   sudo cp ample-chat /usr/local/bin/
+   ```
+
+#### Option 2: Build GUI from Source on Linux (Wayland / X11)
+
+To compile the native Desktop GUI on Linux, ensure the graphical windowing dependencies are installed:
+
+- **Ubuntu / Debian:**
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+    libxinerama-dev libgl1-mesa-dev libwayland-dev libxkbcommon-dev
+  ```
+- **Fedora / RHEL:**
+  ```bash
+  sudo dnf install -y libX11-devel libXcursor-devel libXrandr-devel libXi-devel \
+    libXinerama-devel mesa-libGL-devel wayland-devel libxkbcommon-devel
+  ```
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S --needed libx11 libxcursor libxrandr libxi libxinerama mesa wayland libxkbcommon
+  ```
+
+Then build and run:
 ```bash
+git clone https://github.com/Ibrahist/ample-chat-gui.git
+cd ample-chat-gui
 cargo run --release --features gui --bin ample-chat-gui
 ```
 
-The GUI offers:
-- **Login screen:** Server host, port, username, masked password input, TLS toggle, and inline progress/error reporting.
-- **Pre-filled password:** Supports `AMPLE_CHAT_PASSWORD` environment variable without saving anything to disk.
-- **Chat screen:** Scrollable message backlog with auto-scroll, distinct styling for own messages vs other peers, timestamp display, and explicit formatting for notices and decryption failures.
-- **Online users panel:** Real-time user roster updating upon joins and leaves.
-- **Security indicators:** Clear visual status for connection state and prominent warnings when running over plaintext transport.
-- **Input controls:** Press `Enter` to send, `Shift+Enter` to insert a newline, or click the Send button.
-- **RAM-only security:** Persistence is completely disabled. Disconnecting or closing the window immediately zeroizes passwords, session keys, and in-memory chat history.
+#### Option 3: Docker Container (Relay Server)
 
-#### 💻 Terminal TUI Client (ratatui)
-
-Join an active room from your terminal:
-
+Run the ephemeral relay server inside an isolated container:
 ```bash
-# Interactive password prompt
+docker run -it --rm \
+  -p 8000:8000 \
+  -e AMPLE_CHAT_PASSWORD="my-super-secret-room-password" \
+  ghcr.io/ample-chat/ample-chat:latest
+```
+
+---
+
+### 🔒 Step-by-Step Usage Guide
+
+#### 1️⃣ Step 1: Start the Relay Server
+
+The relay broker coordinates SRP authentication and routes encrypted WebSocket frames between peers. It never receives plaintext and never writes to disk.
+
+- **Interactive Password Prompt (Recommended):**
+  ```bash
+  ample-chat serve 0.0.0.0 8000
+  ```
+- **Automated Password via Environment Variable:**
+  ```bash
+  # Linux & macOS
+  export AMPLE_CHAT_PASSWORD="my-secure-room-password"
+  ample-chat serve 0.0.0.0 8000
+
+  # Windows (PowerShell)
+  $env:AMPLE_CHAT_PASSWORD="my-secure-room-password"
+  .\ample-chat.exe serve 0.0.0.0 8000
+  ```
+
+- **Production Setup with TLS Encryption:**
+  Generate self-signed development certificates or use Let's Encrypt:
+  ```bash
+  openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
+
+  # Start server with TLS certificates
+  ample-chat serve 0.0.0.0 8443 --cert cert.pem --key key.pem
+  ```
+
+---
+
+#### 2️⃣ Step 2: Connect Clients
+
+##### Desktop GUI Client (`ample-chat-gui`)
+1. Launch `ample-chat-gui` (or `ample-chat-gui.exe`).
+2. Fill in the connection card:
+   - **Server Host:** `127.0.0.1` (or your relay server's IP / domain)
+   - **Server Port:** `8000` (or `8443` for TLS)
+   - **Username:** Your display name (e.g. `alice`)
+   - **Room Password:** The shared passphrase (masked input)
+   - **Use TLS:** Check if the server is running TLS
+3. Click **Connect to Room**.
+4. Enjoy real-time encrypted chat with auto-scroll, member roster, and instant memory wipe upon disconnect.
+
+##### Terminal TUI Client (`ample-chat connect`)
+Connect directly from your terminal:
+```bash
+# Standard plaintext connection (LAN / Local)
 ample-chat connect 127.0.0.1 8000 alice
 
-# Or using TLS / WSS
+# Secure TLS transport connection
 ample-chat connect mychat.example.com 8443 alice --tls
 ```
 
-### 🎮 Client Controls
+---
 
-#### 🖥️ Desktop GUI Client
+### 🎮 Interface Controls & Shortcuts
+
+#### 🖥️ Desktop GUI Client (`ample-chat-gui`)
 
 | Control | Action |
-| ------- | ------ |
-| `Enter` (or click `Send`) | 💬 Broadcast message |
-| `Shift + Enter` | ↵ Insert newline in input box |
-| `Disconnect` button / Close Window | 🧹 Disconnect and immediately zeroize keys, password & chat history from RAM |
-| `Use TLS` checkbox | 🔒 Toggle encrypted HTTPS / WSS transport with instant warning indicator |
+| :--- | :--- |
+| `Enter` (or click `Send`) | 💬 Broadcast encrypted message |
+| `Shift + Enter` | ↵ Insert a newline in message text box |
+| `Disconnect` button | 🧹 Disconnect and immediately zeroize credentials, keys & messages from RAM |
+| Close Window (`✕`) | 🚪 Clean exit: drops session, terminates WebSocket, wipes all secrets |
+| `Use TLS` toggle | 🔒 Toggle HTTPS/WSS transport with loud visual plaintext warnings |
 
-#### 💻 Terminal TUI Client
+#### 💻 Terminal TUI Client (`ample-chat connect`)
 
-| Key      | Action                                 |
-| -------- | -------------------------------------- |
-| `Enter`  | 💬 Broadcast message                   |
-| `Esc`    | 🚪 Quit immediately                    |
-| `Ctrl+C` | 🧹 Quit and wipe session keys from RAM |
+| Key | Action |
+| :--- | :--- |
+| `Enter` | 💬 Send message |
+| `Esc` | 🚪 Quit application immediately |
+| `Ctrl + C` | 🧹 Clean termination with instant memory wipe |
+
+---
+
+### 🎛️ Cargo Feature Flags
+
+When compiling from source, you can selectively compile only the frontends you need:
+
+| Feature Flag | Default | Binaries Enabled | Dependencies Included |
+| :--- | :---: | :--- | :--- |
+| `tui` | **Yes** | `ample-chat` (TUI + Server) | `ratatui`, `crossterm` |
+| `gui` | No | `ample-chat-gui` (Desktop GUI) | `eframe`, `egui` (persistence disabled) |
+
+```bash
+# Terminal-only build (minimal dependencies)
+cargo build --release
+
+# Desktop GUI-only build
+cargo build --release --no-default-features --features gui --bin ample-chat-gui
+
+# Full workspace build (Server, TUI, and GUI)
+cargo build --release --all-features
+```
 
 ---
 
