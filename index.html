@@ -1261,7 +1261,7 @@
 
       .wire-box-row { grid-template-columns: 1fr; }
 
-      .platform-tabs { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+      .platform-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
       .platform-tab-btn { flex-shrink: 0; padding: 8px 14px; font-size: 0.85rem; }
       .platform-pane { padding: 20px 16px; }
 
@@ -1799,17 +1799,17 @@
         </p>
       </div>
 
-      <div class="platform-tabs">
-        <button class="platform-tab-btn active" id="btn-plat-win" onclick="switchPlatform('win')">
+      <div class="platform-tabs" role="tablist" aria-label="Platform Setup Options">
+        <button type="button" class="platform-tab-btn active" id="btn-plat-win" role="tab" aria-selected="true" aria-controls="pane-plat-win" onclick="switchPlatform('win')">
           <i class="bi bi-windows"></i> Windows (10/11)
         </button>
-        <button class="platform-tab-btn" id="btn-plat-mac" onclick="switchPlatform('mac')">
+        <button type="button" class="platform-tab-btn" id="btn-plat-mac" role="tab" aria-selected="false" aria-controls="pane-plat-mac" onclick="switchPlatform('mac')">
           <i class="bi bi-apple"></i> macOS (Apple Silicon / Intel)
         </button>
-        <button class="platform-tab-btn" id="btn-plat-linux" onclick="switchPlatform('linux')">
+        <button type="button" class="platform-tab-btn" id="btn-plat-linux" role="tab" aria-selected="false" aria-controls="pane-plat-linux" onclick="switchPlatform('linux')">
           <i class="bi bi-ubuntu"></i> Linux (Ubuntu, Fedora, Arch)
         </button>
-        <button class="platform-tab-btn" id="btn-plat-docker" onclick="switchPlatform('docker')">
+        <button type="button" class="platform-tab-btn" id="btn-plat-docker" role="tab" aria-selected="false" aria-controls="pane-plat-docker" onclick="switchPlatform('docker')">
           <i class="bi bi-box-seam"></i> Docker & TLS Production
         </button>
       </div>
@@ -1844,7 +1844,7 @@ cd .\ample-chat\ample-chat-0.1.0-x86_64-pc-windows-msvc
         </div>
 
         <div class="guide-callout callout-info">
-          <i class="bi bi-info-circle-fill text-cyan" style="font-size: 1.1rem; margin-top: 2px;"></i><div><strong>Windows SmartScreen Note:</strong> If Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>. This prompt occurs for newly signed open-source releases.
+          <i class="bi bi-info-circle-fill text-cyan" style="font-size: 1.1rem; margin-top: 2px;"></i><div><strong>Windows SmartScreen Note:</strong> If Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>. This prompt occurs for newly signed open-source releases.</div>
         </div>
 
         <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build From Source with Cargo</h4>
@@ -2192,13 +2192,10 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
         const btn = document.getElementById('btn-plat-' + p);
         const pane = document.getElementById('pane-plat-' + p);
         if (btn && pane) {
-          if (p === os) {
-            btn.classList.add('active');
-            pane.classList.add('active');
-          } else {
-            btn.classList.remove('active');
-            pane.classList.remove('active');
-          }
+          const isActive = (p === os);
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          pane.classList.toggle('active', isActive);
         }
       });
     }
