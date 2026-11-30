@@ -9,36 +9,37 @@
   <link rel="alternate icon" href="assets/icon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
     :root {
-      --bg-base: #080C14;
-      --bg-surface: #0E1524;
-      --bg-surface-elevated: #151F33;
-      --bg-card: rgba(18, 26, 43, 0.75);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-base: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --border-subtle: #E2E8F0;
       --border-focus: #0A7F5C;
-      --text-main: #F3F5FA;
-      --text-muted: #8E9BAE;
-      --text-dim: #5B687D;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-dim: #64748B;
       --brand-green: #0A7F5C;
-      --brand-green-bright: #10B981;
-      --brand-green-glow: rgba(16, 185, 129, 0.25);
-      --brand-cyan: #00C8FF;
-      --brand-cyan-glow: rgba(0, 200, 255, 0.25);
-      --accent-purple: #9333EA;
-      --accent-orange: #F59E0B;
-      --accent-red: #EF4444;
-      --code-bg: #070A11;
+      --brand-green-bright: #059669;
+      --brand-green-glow: rgba(5, 150, 105, 0.15);
+      --brand-cyan: #0284C7;
+      --brand-cyan-glow: rgba(2, 132, 199, 0.12);
+      --accent-purple: #7C3AED;
+      --accent-orange: #D97706;
+      --accent-red: #DC2626;
+      --code-bg: #0F172A;
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
       --radius-full: 9999px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
-      --shadow-glow: 0 0 40px -5px var(--brand-green-glow);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 10px 30px -5px rgba(5, 150, 105, 0.12);
       --header-height: 72px;
     }
 
@@ -58,11 +59,24 @@
 
     body {
       overflow-x: hidden;
-      background: radial-gradient(circle at 50% -10%, rgba(10, 127, 92, 0.15), transparent 45%),
-                  radial-gradient(circle at 90% 20%, rgba(0, 200, 255, 0.08), transparent 35%),
-                  radial-gradient(circle at 10% 70%, rgba(147, 51, 234, 0.06), transparent 40%),
+      background: radial-gradient(circle at 50% -10%, rgba(10, 127, 92, 0.07), transparent 50%),
+                  radial-gradient(circle at 90% 20%, rgba(2, 132, 199, 0.05), transparent 40%),
+                  radial-gradient(circle at 10% 70%, rgba(124, 58, 237, 0.04), transparent 45%),
                   var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
     }
+
+    /* Bootstrap Icon Helpers */
+    i.bi {
+      display: inline-block;
+      vertical-align: -0.125em;
+      line-height: 1;
+    }
+    .text-green { color: var(--brand-green-bright); }
+    .text-cyan { color: var(--brand-cyan); }
+    .text-purple { color: var(--accent-purple); }
+    .text-red { color: var(--accent-red); }
 
     /* Container */
     .container {
@@ -78,7 +92,7 @@
       z-index: 1000;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(8, 12, 20, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -112,11 +126,11 @@
 
     .brand-tag {
       font-size: 0.72rem;
-      background: rgba(10, 127, 92, 0.2);
-      color: var(--brand-green-bright);
+      background: rgba(10, 127, 92, 0.08);
+      color: var(--brand-green);
       padding: 2px 8px;
       border-radius: var(--radius-full);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(10, 127, 92, 0.22);
       font-weight: 600;
     }
 
@@ -129,13 +143,13 @@
     nav.main-nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
 
     nav.main-nav a:hover {
-      color: var(--text-main);
+      color: var(--brand-green);
     }
 
     .nav-actions {
@@ -163,35 +177,38 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--brand-green) 0%, #066045 100%);
       color: #FFFFFF;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      box-shadow: 0 4px 14px 0 rgba(10, 127, 92, 0.35);
+      border: 1px solid rgba(5, 150, 105, 0.4);
+      box-shadow: 0 4px 14px 0 rgba(10, 127, 92, 0.25);
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, #0D966E 0%, var(--brand-green) 100%);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px 0 rgba(10, 127, 92, 0.5);
+      box-shadow: 0 6px 20px 0 rgba(10, 127, 92, 0.35);
+      color: #FFFFFF;
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
+      background: #FFFFFF;
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+      color: var(--text-main);
     }
 
     .btn-cyan {
-      background: rgba(0, 200, 255, 0.12);
+      background: rgba(2, 132, 199, 0.08);
       color: var(--brand-cyan);
-      border: 1px solid rgba(0, 200, 255, 0.3);
+      border: 1px solid rgba(2, 132, 199, 0.25);
     }
 
     .btn-cyan:hover {
-      background: rgba(0, 200, 255, 0.22);
+      background: rgba(2, 132, 199, 0.16);
       border-color: var(--brand-cyan);
       box-shadow: 0 0 15px var(--brand-cyan-glow);
     }
@@ -207,13 +224,13 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 14px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 6px 16px;
+      background: rgba(10, 127, 92, 0.08);
+      border: 1px solid rgba(10, 127, 92, 0.22);
       border-radius: var(--radius-full);
       font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--brand-green-bright);
+      font-weight: 600;
+      color: var(--brand-green);
       margin-bottom: 24px;
       backdrop-filter: blur(8px);
     }
@@ -239,10 +256,11 @@
       line-height: 1.15;
       letter-spacing: -0.03em;
       margin-bottom: 20px;
+      color: var(--text-main);
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #FFFFFF 30%, var(--brand-green-bright) 70%, var(--brand-cyan) 100%);
+      background: linear-gradient(135deg, #0F172A 15%, var(--brand-green) 65%, var(--brand-cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -266,14 +284,16 @@
     .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.04);
+      gap: 8px;
+      padding: 6px 14px;
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      font-weight: 500;
       color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .hero-cta {
@@ -289,10 +309,10 @@
     .preview-box {
       max-width: 960px;
       margin: 0 auto;
-      background: var(--bg-surface);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card), 0 0 60px -20px var(--brand-green-glow);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.09), 0 0 1px 1px rgba(15, 23, 42, 0.04);
       overflow: hidden;
       text-align: left;
     }
@@ -301,7 +321,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #090E17;
+      background: #F8FAFC;
       border-bottom: 1px solid var(--border-subtle);
       padding: 10px 16px;
     }
@@ -328,9 +348,9 @@
 
     .tab-btn {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: var(--radius-sm);
@@ -343,14 +363,16 @@
     }
 
     .tab-btn.active {
-      background: var(--bg-surface-elevated);
+      background: #FFFFFF;
       color: var(--brand-cyan);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      border-color: var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
     .preview-body {
       padding: 24px;
       min-height: 420px;
+      background: #FFFFFF;
     }
 
     /* GUI Screen Mockup */
@@ -368,11 +390,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #151D2C;
+      background: #F8FAFC;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       font-size: 0.88rem;
+      color: var(--text-main);
     }
 
     .gui-status-tag {
@@ -383,7 +406,7 @@
       font-size: 0.78rem;
       padding: 2px 8px;
       border-radius: var(--radius-full);
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(5, 150, 105, 0.1);
       color: var(--brand-green-bright);
     }
 
@@ -395,7 +418,7 @@
     }
 
     .gui-chat-pane {
-      background: #0B101B;
+      background: #FAFCFE;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 16px;
@@ -435,7 +458,7 @@
     }
 
     .msg-body {
-      color: #E2E8F0;
+      color: var(--text-main);
     }
 
     .gui-input-bar {
@@ -448,17 +471,22 @@
 
     .gui-input {
       flex: 1;
-      background: #141B2A;
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px 12px;
       color: var(--text-main);
       font-size: 0.86rem;
       outline: none;
+      font-family: var(--font-sans);
+    }
+
+    .gui-input:focus {
+      border-color: var(--brand-green);
     }
 
     .gui-users-pane {
-      background: #0B101B;
+      background: #F8FAFC;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 14px;
@@ -479,6 +507,7 @@
       flex-direction: column;
       gap: 8px;
       font-size: 0.85rem;
+      color: var(--text-main);
     }
 
     .user-item {
@@ -502,7 +531,7 @@
       padding: 18px;
       font-family: var(--font-mono);
       font-size: 0.86rem;
-      color: #A0AEC0;
+      color: var(--text-dim);
       line-height: 1.5;
     }
 
@@ -510,10 +539,10 @@
       display: block;
     }
 
-    .tui-cyan { color: var(--brand-cyan); }
-    .tui-green { color: var(--brand-green-bright); }
-    .tui-yellow { color: var(--accent-orange); }
-    .tui-dim { color: var(--text-dim); }
+    .tui-cyan { color: #38BDF8; }
+    .tui-green { color: #34D399; }
+    .tui-yellow { color: #FBBF24; }
+    .tui-dim { color: #64748B; }
     .tui-white { color: #FFFFFF; font-weight: 600; }
 
     /* Section Headers */
@@ -524,11 +553,11 @@
     }
 
     .section-eyebrow {
-      color: var(--brand-green-bright);
+      color: var(--brand-green);
       text-transform: uppercase;
       letter-spacing: 0.12em;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       margin-bottom: 10px;
       display: block;
     }
@@ -539,6 +568,7 @@
       letter-spacing: -0.02em;
       line-height: 1.25;
       margin-bottom: 14px;
+      color: var(--text-main);
     }
 
     .section-desc {
@@ -550,6 +580,7 @@
     section.pillars {
       padding: 90px 0;
       border-top: 1px solid var(--border-subtle);
+      background: #FFFFFF;
     }
 
     .pillars-grid {
@@ -559,20 +590,20 @@
     }
 
     .pillar-card {
-      background: var(--bg-card);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 28px;
-      backdrop-filter: blur(12px);
       transition: all 0.25s ease;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
     }
 
     .pillar-card:hover {
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(5, 150, 105, 0.4);
       transform: translateY(-3px);
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
     }
 
     .pillar-card::before {
@@ -581,8 +612,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--brand-green-bright), transparent);
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--brand-green), transparent);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -598,10 +629,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       margin-bottom: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
+      background: rgba(10, 127, 92, 0.08);
+      border: 1px solid rgba(10, 127, 92, 0.18);
+      color: var(--brand-green);
     }
 
     .pillar-title {
@@ -613,14 +645,14 @@
 
     .pillar-body {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       line-height: 1.6;
     }
 
     /* Crypto Architecture Section */
     section.crypto {
       padding: 90px 0;
-      background: rgba(14, 21, 36, 0.4);
+      background: #F8FAFC;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -639,31 +671,33 @@
     }
 
     .step-card {
-      background: var(--bg-surface);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 18px 22px;
       display: flex;
       gap: 16px;
       align-items: flex-start;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .step-card:hover {
-      border-color: rgba(0, 200, 255, 0.4);
+      border-color: rgba(2, 132, 199, 0.4);
+      box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.1);
     }
 
     .step-num {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(0, 200, 255, 0.12);
+      background: rgba(2, 132, 199, 0.1);
       color: var(--brand-cyan);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
       margin-top: 2px;
     }
@@ -676,24 +710,26 @@
     }
 
     .step-content p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
     }
 
     .wire-frame-card {
-      background: var(--code-bg);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 24px;
       font-family: var(--font-mono);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .wire-frame-title {
       font-size: 0.85rem;
-      color: var(--brand-green-bright);
+      color: var(--brand-green);
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
+      font-weight: 600;
     }
 
     .wire-box-row {
@@ -704,7 +740,7 @@
     }
 
     .wire-chunk {
-      background: rgba(255, 255, 255, 0.05);
+      background: #F8FAFC;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 12px 8px;
@@ -712,13 +748,13 @@
     }
 
     .wire-chunk.highlight {
-      background: rgba(10, 127, 92, 0.15);
-      border-color: var(--brand-green);
+      background: rgba(10, 127, 92, 0.08);
+      border-color: rgba(10, 127, 92, 0.3);
     }
 
     .wire-chunk.highlight-cyan {
-      background: rgba(0, 200, 255, 0.12);
-      border-color: var(--brand-cyan);
+      background: rgba(2, 132, 199, 0.08);
+      border-color: rgba(2, 132, 199, 0.3);
     }
 
     .wire-chunk-name {
@@ -736,14 +772,15 @@
     /* Threat Model Comparison Table */
     section.threat-model {
       padding: 90px 0;
+      background: #FFFFFF;
     }
 
     .table-card {
-      background: var(--bg-card);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
     }
 
     table.data-table {
@@ -754,7 +791,7 @@
     }
 
     table.data-table th {
-      background: #0B111D;
+      background: #F8FAFC;
       padding: 16px 20px;
       color: var(--text-main);
       font-weight: 700;
@@ -763,7 +800,7 @@
 
     table.data-table td {
       padding: 16px 20px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid #F1F5F9;
       color: var(--text-muted);
     }
 
@@ -772,11 +809,11 @@
     }
 
     table.data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      background: #F8FAFC;
     }
 
     .badge-check {
-      color: var(--brand-green-bright);
+      color: #059669;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -794,7 +831,7 @@
     /* Downloads Hub */
     section.downloads {
       padding: 90px 0;
-      background: rgba(14, 21, 36, 0.5);
+      background: #F8FAFC;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -806,7 +843,7 @@
     }
 
     .download-card {
-      background: var(--bg-surface);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 24px;
@@ -814,12 +851,13 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.25s ease;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .download-card:hover {
-      border-color: var(--brand-green-bright);
+      border-color: var(--brand-green);
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     .dl-header {
@@ -831,6 +869,7 @@
 
     .dl-icon {
       font-size: 1.8rem;
+      color: var(--brand-cyan);
     }
 
     .dl-platform {
@@ -853,15 +892,16 @@
 
     /* Code Snippets & Tabs */
     .code-box {
-      background: var(--code-bg);
-      border: 1px solid var(--border-subtle);
+      background: #0F172A;
+      border: 1px solid #1E293B;
       border-radius: var(--radius-sm);
       overflow: hidden;
       margin: 16px 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .code-header {
-      background: #0B101C;
+      background: #0B1120;
       padding: 8px 14px;
       display: flex;
       justify-content: space-between;
@@ -869,24 +909,27 @@
       font-size: 0.78rem;
       font-family: var(--font-mono);
       color: var(--text-dim);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid #1E293B;
     }
 
     .copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #E2E8F0;
       font-size: 0.74rem;
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 4px;
       cursor: pointer;
       font-family: var(--font-sans);
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
     }
 
     pre.code-body {
@@ -894,14 +937,14 @@
       overflow-x: auto;
       font-family: var(--font-mono);
       font-size: 0.88rem;
-      color: #D1D5DB;
+      color: #E2E8F0;
       line-height: 1.5;
     }
 
     /* Platform Guide Section */
     section.platform-guide {
       padding: 90px 0;
-      background: rgba(14, 21, 36, 0.45);
+      background: #FFFFFF;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -914,7 +957,7 @@
     }
 
     .platform-tab-btn {
-      background: var(--bg-surface);
+      background: #F8FAFC;
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       padding: 10px 22px;
@@ -930,24 +973,24 @@
     }
 
     .platform-tab-btn:hover {
-      border-color: rgba(0, 200, 255, 0.4);
+      border-color: rgba(2, 132, 199, 0.35);
       color: var(--text-main);
     }
 
     .platform-tab-btn.active {
-      background: var(--bg-surface-elevated);
+      background: #FFFFFF;
       color: var(--brand-cyan);
       border-color: var(--brand-cyan);
-      box-shadow: 0 0 20px var(--brand-cyan-glow);
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.12);
     }
 
     .platform-pane {
       display: none;
-      background: var(--bg-card);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 36px;
-      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
     }
 
     .platform-pane.active {
@@ -960,18 +1003,21 @@
       margin: 16px 0;
       font-size: 0.88rem;
       line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .callout-info {
-      background: rgba(0, 200, 255, 0.08);
-      border: 1px solid rgba(0, 200, 255, 0.25);
-      color: #BAE6FD;
+      background: rgba(2, 132, 199, 0.07);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      color: #0369A1;
     }
 
     .callout-warn {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      color: #FDE68A;
+      background: rgba(217, 119, 6, 0.07);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      color: #92400E;
     }
 
     .step-badge {
@@ -981,8 +1027,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.2);
-      color: var(--brand-green-bright);
+      background: rgba(10, 127, 92, 0.1);
+      color: var(--brand-green);
       font-weight: 700;
       font-size: 0.8rem;
       margin-right: 8px;
@@ -992,7 +1038,7 @@
     footer.site-footer {
       border-top: 1px solid var(--border-subtle);
       padding: 60px 0 40px;
-      background: #06090F;
+      background: #F8FAFC;
       font-size: 0.9rem;
       color: var(--text-dim);
     }
@@ -1026,7 +1072,7 @@
     }
 
     .footer-col a:hover {
-      color: var(--brand-green-bright);
+      color: var(--brand-green);
     }
 
     .footer-bottom {
@@ -1034,6 +1080,7 @@
       border-top: 1px solid var(--border-subtle);
       padding-top: 24px;
       font-size: 0.82rem;
+      color: var(--text-dim);
     }
 
     /* Mobile Navigation & Hamburger */
@@ -1043,7 +1090,7 @@
       justify-content: center;
       width: 42px;
       height: 42px;
-      background: rgba(255, 255, 255, 0.04);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       cursor: pointer;
@@ -1052,11 +1099,12 @@
       touch-action: manipulation;
       transition: background 0.2s ease, border-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .mobile-menu-btn:hover, .mobile-menu-btn:focus-visible {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: #F8FAFC;
+      border-color: #CBD5E1;
     }
 
     .hamburger-box {
@@ -1099,7 +1147,7 @@
       bottom: 0;
       height: calc(100vh - var(--header-height, 72px));
       height: calc(100dvh - var(--header-height, 72px));
-      background: rgba(8, 12, 20, 0.98);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       z-index: 999;
@@ -1139,7 +1187,7 @@
       font-weight: 600;
       text-decoration: none;
       padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.03);
+      background: #F8FAFC;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       display: flex;
@@ -1149,9 +1197,9 @@
     }
 
     .mobile-nav-link:hover, .mobile-nav-link:active {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: var(--brand-green-bright);
-      color: var(--brand-green-bright);
+      background: rgba(10, 127, 92, 0.08);
+      border-color: var(--brand-green);
+      color: var(--brand-green);
     }
 
     .mobile-drawer-actions {
@@ -1195,7 +1243,7 @@
       .hero-cta { flex-direction: column; width: 100%; gap: 12px; }
       .hero-cta .btn { width: 100%; }
       .hero-stats { gap: 8px; }
-      .stat-pill { font-size: 0.72rem; padding: 4px 8px; }
+      .stat-pill { font-size: 0.76rem; padding: 5px 10px; }
 
       .preview-tabs { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
       .tab-buttons { width: 100%; justify-content: space-between; }
@@ -1249,13 +1297,11 @@
 
       <div class="nav-actions">
         <a href="https://github.com/Ibrahist/ample-chat-gui" target="_blank" rel="noopener" class="btn btn-secondary nav-gh-btn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
+<i class="bi bi-github"></i>
           <span>GitHub</span>
         </a>
         <a href="#downloads" class="btn btn-primary nav-dl-btn">
-          Download v0.1.0
+          <i class="bi bi-download"></i> Download v0.1.0
         </a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
           <span class="hamburger-box">
@@ -1271,21 +1317,19 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer-inner">
-      <a href="#features" class="mobile-nav-link" onclick="closeMobileMenu()">⚡ Features</a>
-      <a href="#crypto" class="mobile-nav-link" onclick="closeMobileMenu()">🛡️ Cryptography</a>
-      <a href="#threat-model" class="mobile-nav-link" onclick="closeMobileMenu()">👁️ Threat Model</a>
-      <a href="#platform-guide" class="mobile-nav-link" onclick="closeMobileMenu()">📦 Platform Guide</a>
-      <a href="#downloads" class="mobile-nav-link" onclick="closeMobileMenu()">📥 Downloads</a>
-      <a href="#controls" class="mobile-nav-link" onclick="closeMobileMenu()">🎮 Interface Controls</a>
+      <a href="#features" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-lightning-charge-fill text-green"></i> Features</a>
+      <a href="#crypto" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-shield-lock-fill text-cyan"></i> Cryptography</a>
+      <a href="#threat-model" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-eye-fill text-purple"></i> Threat Model</a>
+      <a href="#platform-guide" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-box-seam-fill text-cyan"></i> Platform Guide</a>
+      <a href="#downloads" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-download text-green"></i> Downloads</a>
+      <a href="#controls" class="mobile-nav-link" onclick="closeMobileMenu()"><i class="bi bi-controller text-cyan"></i> Interface Controls</a>
 
       <div class="mobile-drawer-actions">
         <a href="#downloads" class="btn btn-primary" onclick="closeMobileMenu()" style="width: 100%;">
-          Download v0.1.0 Binaries
+          <i class="bi bi-download"></i> Download v0.1.0 Binaries
         </a>
         <a href="https://github.com/Ibrahist/ample-chat-gui" target="_blank" rel="noopener" class="btn btn-secondary" onclick="closeMobileMenu()" style="width: 100%;">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
+<i class="bi bi-github"></i>
           GitHub Repository
         </a>
       </div>
@@ -1310,22 +1354,22 @@
       </p>
 
       <div class="hero-stats">
-        <div class="stat-pill">🦀 100% Safe Rust</div>
-        <div class="stat-pill">🔐 AES-256-GCM</div>
-        <div class="stat-pill">🔑 SRP-6a RFC 5054</div>
-        <div class="stat-pill">🧠 RAM-Only Lifecycle</div>
-        <div class="stat-pill">🖥️ egui GUI + ratatui TUI</div>
+        <div class="stat-pill"><i class="bi bi-shield-check text-green"></i> 100% Safe Rust</div>
+        <div class="stat-pill"><i class="bi bi-lock-fill text-green"></i> AES-256-GCM</div>
+        <div class="stat-pill"><i class="bi bi-key-fill text-cyan"></i> SRP-6a RFC 5054</div>
+        <div class="stat-pill"><i class="bi bi-cpu-fill text-purple"></i> RAM-Only Lifecycle</div>
+        <div class="stat-pill"><i class="bi bi-display text-cyan"></i> egui GUI + ratatui TUI</div>
       </div>
 
       <div class="hero-cta">
         <a href="#downloads" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem;">
-          📥 Download Binaries
+          <i class="bi bi-download"></i> Download Binaries
         </a>
         <a href="#quickstart" class="btn btn-cyan" style="padding: 12px 24px; font-size: 1rem;">
-          ⚡ Quickstart (5 Minutes)
+          <i class="bi bi-lightning-charge-fill"></i> Quickstart (5 Minutes)
         </a>
         <a href="#crypto" class="btn btn-secondary" style="padding: 12px 24px; font-size: 1rem;">
-          🛡️ Read Cryptographic Spec
+          <i class="bi bi-shield-lock-fill"></i> Read Cryptographic Spec
         </a>
       </div>
 
@@ -1339,10 +1383,10 @@
           </div>
           <div class="tab-buttons">
             <button class="tab-btn active" id="tab-btn-gui" onclick="switchPreview('gui')">
-              🖥️ Native Desktop GUI (egui)
+              <i class="bi bi-window-desktop"></i> Native Desktop GUI (egui)
             </button>
             <button class="tab-btn" id="tab-btn-tui" onclick="switchPreview('tui')">
-              💻 Terminal TUI (ratatui)
+              <i class="bi bi-terminal"></i> Terminal TUI (ratatui)
             </button>
           </div>
           <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">
@@ -1357,7 +1401,7 @@
               <div style="display: flex; align-items: center; gap: 10px;">
                 <img src="assets/ample-chat-app-icon-light.svg" style="width: 22px; height: 22px;" alt="icon">
                 <strong style="color: var(--brand-cyan);">ample-chat</strong>
-                <span class="gui-status-tag">🔒 [TLS SECURE]</span>
+                <span class="gui-status-tag"><i class="bi bi-lock-fill"></i> [TLS SECURE]</span>
               </div>
               <div style="color: var(--text-muted); font-size: 0.82rem;">
                 Room: <strong>#cryptography</strong> | User: <strong>@alice</strong>
@@ -1406,7 +1450,7 @@
                   </li>
                 </ul>
                 <div style="margin-top: 40px; padding: 10px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: var(--radius-sm); font-size: 0.74rem; color: var(--brand-green-bright);">
-                  🛡️ RAM Only<br>Persistence: Disabled
+                  <i class="bi bi-shield-check"></i> RAM Only<br>Persistence: Disabled
                 </div>
               </div>
             </div>
@@ -1445,7 +1489,7 @@
       <div class="pillars-grid">
         <!-- Card 1 -->
         <div class="pillar-card">
-          <div class="pillar-icon">🔑</div>
+          <div class="pillar-icon"><i class="bi bi-key-fill"></i></div>
           <h3 class="pillar-title">Zero-Knowledge SRP-6a</h3>
           <p class="pillar-body">
             Authentication uses the Secure Remote Password protocol (RFC 5054 2048-bit). Your password never crosses the wire in plaintext or hash; the server stores only a verifier \(v = g^x \pmod N\).
@@ -1454,7 +1498,7 @@
 
         <!-- Card 2 -->
         <div class="pillar-card">
-          <div class="pillar-icon">🛡️</div>
+          <div class="pillar-icon"><i class="bi bi-shield-lock-fill"></i></div>
           <h3 class="pillar-title">Argon2id + HKDF Key Derivation</h3>
           <p class="pillar-body">
             Room encryption keys are computed strictly on client endpoints using memory-hard Argon2id (64MB memory cost) salted with an ephemeral room salt, followed by HKDF-SHA256 key expansion.
@@ -1463,7 +1507,7 @@
 
         <!-- Card 3 -->
         <div class="pillar-card">
-          <div class="pillar-icon">⚡</div>
+          <div class="pillar-icon"><i class="bi bi-lightning-charge-fill"></i></div>
           <h3 class="pillar-title">AES-256-GCM E2E Encryption</h3>
           <p class="pillar-body">
             Messages are framed with 96-bit unique nonces, monotonic counters, and 128-bit authentication tags. The relay host handles opaque ciphertext and cannot inspect or alter message contents.
@@ -1472,7 +1516,7 @@
 
         <!-- Card 4 -->
         <div class="pillar-card">
-          <div class="pillar-icon">🧠</div>
+          <div class="pillar-icon"><i class="bi bi-cpu-fill"></i></div>
           <h3 class="pillar-title">Strict RAM-Only Lifecycle</h3>
           <p class="pillar-body">
             No history databases, cache files, or window state files are ever written to disk. Session keys and passwords are wiped from RAM using <code>zeroize</code> and <code>secrecy</code> upon disconnect.
@@ -1481,7 +1525,7 @@
 
         <!-- Card 5 -->
         <div class="pillar-card">
-          <div class="pillar-icon">🦀</div>
+          <div class="pillar-icon"><i class="bi bi-shield-check"></i></div>
           <h3 class="pillar-title">100% Safe Idiomatic Rust</h3>
           <p class="pillar-body">
             Enforces <code>#![forbid(unsafe_code)]</code> across all workspace crates. Fully immune to memory corruption, use-after-free, buffer overflows, and data races.
@@ -1490,7 +1534,7 @@
 
         <!-- Card 6 -->
         <div class="pillar-card">
-          <div class="pillar-icon">🖥️</div>
+          <div class="pillar-icon"><i class="bi bi-display"></i></div>
           <h3 class="pillar-title">Dual Native Frontends</h3>
           <p class="pillar-body">
             Choose between a hardware-accelerated desktop GUI (<code>egui</code>/<code>eframe</code>) with custom iconography or a lightweight terminal TUI (<code>ratatui</code>) for servers and headless setups.
@@ -1581,8 +1625,8 @@
   "content": "Secret message content"
 }</pre>
 
-            <div style="margin-top: 16px; padding: 10px; background: rgba(0, 200, 255, 0.08); border-radius: 6px; font-size: 0.78rem; color: #94A3B8;">
-              🛡️ Monotonic counters prevent message replay and message re-ordering attacks.
+            <div style="margin-top: 16px; padding: 10px; background: rgba(0, 200, 255, 0.08); border-radius: 6px; font-size: 0.78rem; color: var(--text-dim);">
+              <i class="bi bi-shield-check text-green"></i> Monotonic counters prevent message replay and message re-ordering attacks.
             </div>
           </div>
         </div>
@@ -1613,32 +1657,32 @@
           <tbody>
             <tr>
               <td><strong>Room Password</strong></td>
-              <td><span class="badge-cross">❌ CANNOT SEE</span></td>
+              <td><span class="badge-cross"><i class="bi bi-x-circle-fill"></i> CANNOT SEE</span></td>
               <td>Zero-knowledge SRP-6a (password never sent over wire)</td>
             </tr>
             <tr>
               <td><strong>Message Content</strong></td>
-              <td><span class="badge-cross">❌ CANNOT SEE</span></td>
+              <td><span class="badge-cross"><i class="bi bi-x-circle-fill"></i> CANNOT SEE</span></td>
               <td>AES-256-GCM end-to-end encrypted on client endpoints</td>
             </tr>
             <tr>
               <td><strong>Room Encryption Key</strong></td>
-              <td><span class="badge-cross">❌ CANNOT SEE</span></td>
+              <td><span class="badge-cross"><i class="bi bi-x-circle-fill"></i> CANNOT SEE</span></td>
               <td>Argon2id + HKDF derived strictly in client memory</td>
             </tr>
             <tr>
               <td><strong>Historical Chat Records</strong></td>
-              <td><span class="badge-cross">❌ CANNOT SEE</span></td>
+              <td><span class="badge-cross"><i class="bi bi-x-circle-fill"></i> CANNOT SEE</span></td>
               <td>100% RAM-only; vanished immediately when processes exit</td>
             </tr>
             <tr>
               <td><strong>Connected IP Addresses</strong></td>
-              <td><span class="badge-check">👁️ CAN SEE</span></td>
+              <td><span class="badge-check"><i class="bi bi-check-circle-fill"></i> CAN SEE</span></td>
               <td>Visible via TCP connection; use Tor or VPN for IP anonymity</td>
             </tr>
             <tr>
               <td><strong>Traffic Frequency & Sizes</strong></td>
-              <td><span class="badge-check">👁️ CAN SEE</span></td>
+              <td><span class="badge-check"><i class="bi bi-check-circle-fill"></i> CAN SEE</span></td>
               <td>WebSocket metadata visible at network transport layer</td>
             </tr>
           </tbody>
@@ -1663,7 +1707,7 @@
         <div class="download-card">
           <div>
             <div class="dl-header">
-              <span class="dl-icon">🪟</span>
+              <span class="dl-icon"><i class="bi bi-windows"></i></span>
               <div>
                 <div class="dl-platform">Windows</div>
                 <div class="dl-arch">x86_64-pc-windows-msvc</div>
@@ -1682,7 +1726,7 @@
         <div class="download-card">
           <div>
             <div class="dl-header">
-              <span class="dl-icon">🍎</span>
+              <span class="dl-icon"><i class="bi bi-apple"></i></span>
               <div>
                 <div class="dl-platform">macOS (Apple Silicon)</div>
                 <div class="dl-arch">aarch64-apple-darwin (M1/M2/M3/M4)</div>
@@ -1701,7 +1745,7 @@
         <div class="download-card">
           <div>
             <div class="dl-header">
-              <span class="dl-icon">🍏</span>
+              <span class="dl-icon"><i class="bi bi-apple"></i></span>
               <div>
                 <div class="dl-platform">macOS (Intel)</div>
                 <div class="dl-arch">x86_64-apple-darwin</div>
@@ -1720,7 +1764,7 @@
         <div class="download-card">
           <div>
             <div class="dl-header">
-              <span class="dl-icon">🐧</span>
+              <span class="dl-icon"><i class="bi bi-ubuntu"></i></span>
               <div>
                 <div class="dl-platform">Linux (Static Musl)</div>
                 <div class="dl-arch">x86_64-unknown-linux-musl</div>
@@ -1738,7 +1782,7 @@
 
       <div style="text-align: center;">
         <a href="https://github.com/Ibrahist/ample-chat-gui/releases/tag/v0.1.0" target="_blank" rel="noopener" class="btn btn-secondary">
-          🔍 View All Release Assets & SHA-256 Checksums on GitHub
+          <i class="bi bi-github"></i> View All Release Assets & SHA-256 Checksums on GitHub
         </a>
       </div>
     </div>
@@ -1757,23 +1801,23 @@
 
       <div class="platform-tabs">
         <button class="platform-tab-btn active" id="btn-plat-win" onclick="switchPlatform('win')">
-          🪟 Windows (10/11)
+          <i class="bi bi-windows"></i> Windows (10/11)
         </button>
         <button class="platform-tab-btn" id="btn-plat-mac" onclick="switchPlatform('mac')">
-          🍎 macOS (Apple Silicon / Intel)
+          <i class="bi bi-apple"></i> macOS (Apple Silicon / Intel)
         </button>
         <button class="platform-tab-btn" id="btn-plat-linux" onclick="switchPlatform('linux')">
-          🐧 Linux (Ubuntu, Fedora, Arch)
+          <i class="bi bi-ubuntu"></i> Linux (Ubuntu, Fedora, Arch)
         </button>
         <button class="platform-tab-btn" id="btn-plat-docker" onclick="switchPlatform('docker')">
-          🐳 Docker & TLS Production
+          <i class="bi bi-box-seam"></i> Docker & TLS Production
         </button>
       </div>
 
       <!-- Windows Pane -->
       <div class="platform-pane active" id="pane-plat-win">
         <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
-          🪟 Windows Setup (x86_64)
+          <i class="bi bi-windows"></i> Windows Setup (x86_64)
         </h3>
         <p style="color: var(--text-muted); margin-bottom: 20px;">
           Includes both <code>ample-chat-gui.exe</code> (desktop client with embedded application icon) and <code>ample-chat.exe</code> (relay server & terminal client).
@@ -1783,7 +1827,7 @@
         <div class="code-box">
           <div class="code-header">
             <span>PowerShell</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body"># 1. Download & extract archive
 Expand-Archive -Path .\ample-chat-0.1.0-x86_64-pc-windows-msvc.zip -DestinationPath .\ample-chat
@@ -1800,14 +1844,14 @@ cd .\ample-chat\ample-chat-0.1.0-x86_64-pc-windows-msvc
         </div>
 
         <div class="guide-callout callout-info">
-          <strong>💡 Windows SmartScreen Note:</strong> If Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>. This prompt occurs for newly signed open-source releases.
+          <i class="bi bi-info-circle-fill text-cyan" style="font-size: 1.1rem; margin-top: 2px;"></i><div><strong>Windows SmartScreen Note:</strong> If Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>. This prompt occurs for newly signed open-source releases.
         </div>
 
         <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build From Source with Cargo</h4>
         <div class="code-box">
           <div class="code-header">
             <span>PowerShell</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body">git clone https://github.com/Ibrahist/ample-chat-gui.git
 cd ample-chat-gui
@@ -1818,7 +1862,7 @@ cargo run --release --features gui --bin ample-chat-gui</pre>
       <!-- macOS Pane -->
       <div class="platform-pane" id="pane-plat-mac">
         <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
-          🍎 macOS Setup (Apple Silicon M1–M4 & Intel)
+          <i class="bi bi-apple"></i> macOS Setup (Apple Silicon M1–M4 & Intel)
         </h3>
         <p style="color: var(--text-muted); margin-bottom: 20px;">
           Native hardware-accelerated GUI via Metal and terminal TUI client.
@@ -1828,7 +1872,7 @@ cargo run --release --features gui --bin ample-chat-gui</pre>
         <div class="code-box">
           <div class="code-header">
             <span>Terminal (zsh / bash)</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body"># 1. Extract tarball
 tar -xzf ample-chat-0.1.0-*-apple-darwin.tar.gz
@@ -1847,14 +1891,14 @@ chmod +x ample-chat*
         </div>
 
         <div class="guide-callout callout-info">
-          <strong>🍎 macOS Gatekeeper:</strong> The <code>xattr -d com.apple.quarantine</code> command allows binaries downloaded from GitHub Releases to run smoothly without security prompt blocks.
+          <i class="bi bi-apple text-cyan" style="font-size: 1.1rem; margin-top: 2px;"></i><div><strong>macOS Gatekeeper:</strong> The <code>xattr -d com.apple.quarantine</code> command allows binaries downloaded from GitHub Releases to run smoothly without security prompt blocks.</div>
         </div>
 
         <h4 style="font-size: 1rem; color: var(--brand-cyan); margin-top: 24px; margin-bottom: 8px;">Option 2: Build From Source on macOS</h4>
         <div class="code-box">
           <div class="code-header">
             <span>Terminal</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body">git clone https://github.com/Ibrahist/ample-chat-gui.git
 cd ample-chat-gui
@@ -1866,7 +1910,7 @@ cargo build --release --all-features
       <!-- Linux Pane -->
       <div class="platform-pane" id="pane-plat-linux">
         <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
-          🐧 Linux Setup (Ubuntu, Debian, Fedora, Arch, Alpine)
+          <i class="bi bi-ubuntu"></i> Linux Setup (Ubuntu, Debian, Fedora, Arch, Alpine)
         </h3>
         <p style="color: var(--text-muted); margin-bottom: 20px;">
           Includes statically linked Musl binaries for universal compatibility across any Linux distribution.
@@ -1876,7 +1920,7 @@ cargo build --release --all-features
         <div class="code-box">
           <div class="code-header">
             <span>Bash</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body"># 1. Extract archive & make executable
 tar -xzf ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz
@@ -1898,7 +1942,7 @@ chmod +x ample-chat*
         <div class="code-box">
           <div class="code-header">
             <span>Package Manager Commands</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body"># Ubuntu / Debian
 sudo apt-get update && sudo apt-get install -y libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxinerama-dev libgl1-mesa-dev libwayland-dev libxkbcommon-dev
@@ -1917,7 +1961,7 @@ cargo run --release --features gui --bin ample-chat-gui</pre>
       <!-- Docker & TLS Pane -->
       <div class="platform-pane" id="pane-plat-docker">
         <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-main);">
-          🐳 Docker & Production TLS Setup
+          <i class="bi bi-box-seam"></i> Docker & Production TLS Setup
         </h3>
         <p style="color: var(--text-muted); margin-bottom: 20px;">
           Run the ephemeral relay broker in containers or configure hardened TLS transport.
@@ -1927,7 +1971,7 @@ cargo run --release --features gui --bin ample-chat-gui</pre>
         <div class="code-box">
           <div class="code-header">
             <span>Docker CLI</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body">docker run -it --rm \
   -p 8000:8000 \
@@ -1939,7 +1983,7 @@ cargo run --release --features gui --bin ample-chat-gui</pre>
         <div class="code-box">
           <div class="code-header">
             <span>OpenSSL & Server Launch</span>
-            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
           </div>
           <pre class="code-body"># Generate self-signed test certificate (or use Let's Encrypt)
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
@@ -1952,7 +1996,7 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
         </div>
 
         <div class="guide-callout callout-warn">
-          <strong>⚠️ Plaintext Transport Warning:</strong> When operating without <code>--tls</code> on public or untrusted networks, eavesdroppers can inspect SRP public ephemerals. Always use TLS in untrusted environments.
+          <i class="bi bi-exclamation-triangle-fill text-orange" style="font-size: 1.1rem; margin-top: 2px;"></i><div><strong>Plaintext Transport Warning:</strong> When operating without <code>--tls</code> on public or untrusted networks, eavesdroppers can inspect SRP public ephemerals. Always use TLS in untrusted environments.</div>
         </div>
       </div>
     </div>
@@ -1969,52 +2013,52 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 36px;">
         <div class="table-card">
-          <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--brand-cyan); border-bottom: 1px solid var(--border-subtle);">
-            🖥️ Desktop GUI Client (ample-chat-gui)
+          <div style="background: #F8FAFC; padding: 14px 20px; font-weight: 700; color: var(--brand-cyan); border-bottom: 1px solid var(--border-subtle);">
+            <i class="bi bi-window-desktop"></i> Desktop GUI Client (ample-chat-gui)
           </div>
           <table class="data-table">
             <tbody>
               <tr>
                 <td><code>Enter</code> (or click <strong>Send</strong>)</td>
-                <td>💬 Broadcast encrypted message</td>
+                <td><i class="bi bi-chat-dots-fill text-green"></i> Broadcast encrypted message</td>
               </tr>
               <tr>
                 <td><code>Shift + Enter</code></td>
-                <td>↵ Insert newline in input box</td>
+                <td><i class="bi bi-arrow-return-left text-dim"></i> Insert newline in input box</td>
               </tr>
               <tr>
                 <td><strong>Disconnect</strong> button</td>
-                <td>🧹 Disconnect & wipe keys, password & chat history from RAM</td>
+                <td><i class="bi bi-trash-fill text-red"></i> Disconnect & wipe keys, password & chat history from RAM</td>
               </tr>
               <tr>
                 <td>Close Window (<code>✕</code>)</td>
-                <td>🚪 Clean exit: drops session, wipes all secrets</td>
+                <td><i class="bi bi-box-arrow-right text-dim"></i> Clean exit: drops session, wipes all secrets</td>
               </tr>
               <tr>
                 <td><strong>Use TLS</strong> toggle</td>
-                <td>🔒 Toggle encrypted HTTPS / WSS transport with instant indicator</td>
+                <td><i class="bi bi-lock-fill text-cyan"></i> Toggle encrypted HTTPS / WSS transport with instant indicator</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="table-card">
-          <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--brand-green-bright); border-bottom: 1px solid var(--border-subtle);">
-            💻 Terminal TUI Client (ample-chat connect)
+          <div style="background: #F8FAFC; padding: 14px 20px; font-weight: 700; color: var(--brand-green-bright); border-bottom: 1px solid var(--border-subtle);">
+            <i class="bi bi-terminal"></i> Terminal TUI Client (ample-chat connect)
           </div>
           <table class="data-table">
             <tbody>
               <tr>
                 <td><code>Enter</code></td>
-                <td>💬 Send message</td>
+                <td><i class="bi bi-chat-dots-fill text-green"></i> Send message</td>
               </tr>
               <tr>
                 <td><code>Esc</code></td>
-                <td>🚪 Quit immediately</td>
+                <td><i class="bi bi-box-arrow-right text-dim"></i> Quit immediately</td>
               </tr>
               <tr>
                 <td><code>Ctrl + C</code></td>
-                <td>🧹 Clean termination with instant memory zeroization</td>
+                <td><i class="bi bi-trash-fill text-red"></i> Clean termination with instant memory zeroization</td>
               </tr>
             </tbody>
           </table>
@@ -2023,8 +2067,8 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
 
       <!-- Feature Flags Table -->
       <div class="table-card">
-        <div style="background: #0B111D; padding: 14px 20px; font-weight: 700; color: var(--text-main); border-bottom: 1px solid var(--border-subtle);">
-          🎛️ Cargo Build Feature Flags
+        <div style="background: #F8FAFC; padding: 14px 20px; font-weight: 700; color: var(--text-main); border-bottom: 1px solid var(--border-subtle);">
+          <i class="bi bi-sliders"></i> Cargo Build Feature Flags
         </div>
         <table class="data-table">
           <thead>
@@ -2130,12 +2174,12 @@ ample-chat connect mychat.example.com 8443 alice --tls</pre>
       const pre = btn.parentElement.nextElementSibling;
       const text = pre.innerText;
       navigator.clipboard.writeText(text).then(() => {
-        const originalText = btn.innerText;
-        btn.innerText = 'Copied!';
-        btn.style.borderColor = 'var(--brand-green-bright)';
-        btn.style.color = 'var(--brand-green-bright)';
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+        btn.style.borderColor = 'var(--brand-green)';
+        btn.style.color = 'var(--brand-green)';
         setTimeout(() => {
-          btn.innerText = originalText;
+          btn.innerHTML = originalHtml;
           btn.style.borderColor = '';
           btn.style.color = '';
         }, 2000);
