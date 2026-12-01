@@ -223,11 +223,11 @@ The original `cmd-chat` claimed to be "peer-to-peer / no central server". In tec
 
 #### Option 1: Pre-built Release Binary (Fastest)
 
-1. Download **[`ample-chat-0.1.0-x86_64-pc-windows-msvc.zip`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-pc-windows-msvc.zip)** from GitHub Releases.
+1. Download **[`ample-chat-0.2.0-x86_64-pc-windows-msvc.zip`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.2.0/ample-chat-0.2.0-x86_64-pc-windows-msvc.zip)** from GitHub Releases.
 2. Extract the archive in PowerShell or File Explorer:
    ```powershell
-   Expand-Archive -Path .\ample-chat-0.1.0-x86_64-pc-windows-msvc.zip -DestinationPath .\ample-chat
-   cd .\ample-chat\ample-chat-0.1.0-x86_64-pc-windows-msvc
+   Expand-Archive -Path .\ample-chat-0.2.0-x86_64-pc-windows-msvc.zip -DestinationPath .\ample-chat
+   cd .\ample-chat\ample-chat-0.2.0-x86_64-pc-windows-msvc
    ```
 3. **Run the Desktop GUI:**
    - Double-click `ample-chat-gui.exe` in File Explorer (displays the native green chat bubble app icon).
@@ -274,14 +274,14 @@ cargo run --release --bin ample-chat -- connect 127.0.0.1 8000 alice
 #### Option 1: Pre-built Release Binary
 
 1. Download the archive matching your Mac's CPU architecture:
-   - **Apple Silicon (M1/M2/M3/M4):** [`ample-chat-0.1.0-aarch64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-aarch64-apple-darwin.tar.gz)
-   - **Intel x86_64:** [`ample-chat-0.1.0-x86_64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-apple-darwin.tar.gz)
+   - **Apple Silicon (M1/M2/M3/M4):** [`ample-chat-0.2.0-aarch64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.2.0/ample-chat-0.2.0-aarch64-apple-darwin.tar.gz)
+   - **Intel x86_64:** [`ample-chat-0.2.0-x86_64-apple-darwin.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.2.0/ample-chat-0.2.0-x86_64-apple-darwin.tar.gz)
 
 2. Extract and clear the macOS Gatekeeper quarantine flag:
    ```bash
    # Extract the archive
-   tar -xzf ample-chat-0.1.0-*-apple-darwin.tar.gz
-   cd ample-chat-0.1.0-*-apple-darwin
+   tar -xzf ample-chat-0.2.0-*-apple-darwin.tar.gz
+   cd ample-chat-0.2.0-*-apple-darwin
 
    # Clear Gatekeeper quarantine attribute
    xattr -d com.apple.quarantine ample-chat*
@@ -330,13 +330,13 @@ cargo build --release --all-features
 #### Option 1: Pre-built Static Musl Binary
 
 1. Download the archive for your architecture:
-   - **x86_64:** [`ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz)
-   - **ARM64 (aarch64):** [`ample-chat-0.1.0-aarch64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.1.0/ample-chat-0.1.0-aarch64-unknown-linux-musl.tar.gz)
+   - **x86_64:** [`ample-chat-0.2.0-x86_64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.2.0/ample-chat-0.2.0-x86_64-unknown-linux-musl.tar.gz)
+   - **ARM64 (aarch64):** [`ample-chat-0.2.0-aarch64-unknown-linux-musl.tar.gz`](https://github.com/Ibrahist/ample-chat-gui/releases/download/v0.2.0/ample-chat-0.2.0-aarch64-unknown-linux-musl.tar.gz)
 
 2. Extract and make executable:
    ```bash
-   tar -xzf ample-chat-0.1.0-x86_64-unknown-linux-musl.tar.gz
-   cd ample-chat-0.1.0-x86_64-unknown-linux-musl
+   tar -xzf ample-chat-0.2.0-x86_64-unknown-linux-musl.tar.gz
+   cd ample-chat-0.2.0-x86_64-unknown-linux-musl
    chmod +x ample-chat*
    ```
 
