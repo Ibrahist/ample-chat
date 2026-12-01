@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  🌐 <b>Live Project Website & Web Guide:</b> <a href="https://ibrahist.github.io/ample-chat/"><b>https://ibrahist.github.io/ample-chat/</b></a>
+</p>
+
+<p align="center">
+  <a href="https://ibrahist.github.io/ample-chat/"><img src="https://img.shields.io/badge/Website-ibrahist.github.io%2Fample--chat-0A7F5C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website"></a>
   <img src="https://img.shields.io/badge/Rust-100%25%20Safe-orange?style=for-the-badge&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM-red?style=for-the-badge&logo=letsencrypt" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/Authentication-SRP--6a-blue?style=for-the-badge" alt="SRP-6a">
@@ -40,7 +45,8 @@
 
 ---
 
-> **Privacy-first • High-performance • End-to-end encrypted • Zero persistence**
+> **Privacy-first • High-performance • End-to-end encrypted • Zero persistence**  
+> 🌐 **Interactive Documentation & Downloads:** [https://ibrahist.github.io/ample-chat/](https://ibrahist.github.io/ample-chat/)
 
 `ample-chat` is a high-performance, memory-only chat application offering both a modern native desktop GUI (`egui`/`eframe`) and a terminal TUI (`ratatui`), written in **100% safe, idiomatic Rust**.
 
@@ -204,6 +210,8 @@ The original `cmd-chat` claimed to be "peer-to-peer / no central server". In tec
 ---
 
 ## 📦 Complete Platform Guide: Install & Run
+
+> 💡 **Visual Web Guide:** You can also browse the interactive, copy-ready installation guide and download assets directly on our official website: [https://ibrahist.github.io/ample-chat/](https://ibrahist.github.io/ample-chat/).
 
 `ample-chat` provides two distinct binaries:
 1. **`ample-chat`**: The core binary containing the in-memory **Relay Server** (`serve`) and the keyboard-driven **Terminal TUI Client** (`connect`).
@@ -564,6 +572,10 @@ This project is an independent Rust implementation inspired by and based on the 
   🔐 <b>Privacy-first communication.</b><br>
   ⚡ <b>Fast. Secure. Memory-only.</b><br>
   🦀 <b>Built with Rust.</b>
+</p>
+
+<p align="center">
+  🌐 <a href="https://ibrahist.github.io/ample-chat/"><b>Visit Project Website & Interactive Documentation</b></a>
 </p>
 
 <p align="center">
