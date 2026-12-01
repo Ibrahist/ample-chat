@@ -90,7 +90,7 @@ checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
 
 [[package]]
 name = "ample-chat"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ample-chat-proto",
  "ample-chat-server",
@@ -119,7 +119,7 @@ dependencies = [
 
 [[package]]
 name = "ample-chat-proto"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -140,7 +140,7 @@ dependencies = [
 
 [[package]]
 name = "ample-chat-server"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ample-chat-proto",
  "anyhow",

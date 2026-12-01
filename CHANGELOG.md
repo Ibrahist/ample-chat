@@ -7,16 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 ### Added
 - Native desktop GUI client using `egui` and `eframe` behind optional cargo feature `gui`.
 - Dedicated `ample-chat-gui` binary target (`--bin ample-chat-gui --features gui`).
+- Embedded green chat bubble app iconography (`ample-chat-app-icon-light.svg`, `icon.ico`, `icon-256.png`, `icon-512.png`).
+- WhatsApp-style left/right message bubbles in both the Desktop GUI (`egui`) and Terminal TUI (`ratatui`) for clear sender vs receiver separation.
+- Visual-line auto-scrolling and Unicode-width-aware wrapping in the Terminal TUI.
+- Official responsive project website (`index.html`, live at `https://ibrahist.github.io/ample-chat/`) and complete cross-platform install/run guides in `README.md`.
 - Zeroized in-memory login and chat state (`GuiState`) completely decoupled from egui rendering.
 - Login screen with host, port, username, masked password input, TLS toggle, and inline error banner.
-- Real-time online user panel and scrollable message list with visual differentiation for self vs peer messages, decryption failures, and system notices.
 - Multiline message composer supporting `Enter` to send and `Shift+Enter` for multiline input.
 - Shared `client::connect` and `client::build_urls` abstractions in `ample_chat::client` reused across TUI, GUI, and tests without protocol or server changes.
 - Automated memory wipe and key zeroization upon disconnection and window closure.
-- Comprehensive unit and integration test coverage for GUI state transitions, event handling, and multi-client messaging.
+- Comprehensive unit and integration test coverage for GUI/TUI message alignment, state transitions, event handling, and multi-client messaging.
 
 ## [0.1.0] - 2026-11-25
 
