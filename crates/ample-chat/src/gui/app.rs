@@ -479,59 +479,184 @@ impl GuiApp {
                     .inner_margin(egui::Margin::same(12)),
             )
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical()
-                    .auto_shrink([false; 2])
-                    .stick_to_bottom(self.state.auto_scroll)
-                    .show(ui, |ui| {
-                        ui.spacing_mut().item_spacing = Vec2::new(4.0, 6.0);
-
-                        for msg in &self.state.messages {
-                            let time_short = if msg.timestamp.len() >= 19 {
-                                &msg.timestamp[11..19]
-                            } else {
-                                &msg.timestamp
-                            };
-
-                            ui.horizontal_wrapped(|ui| {
-                                // Timestamp
-                                ui.label(
-                                    RichText::new(format!("[{time_short}] "))
-                                        .color(Color32::from_gray(120))
-                                        .monospace(),
-                                );
-
-                                // Sender
-                                if msg.is_self {
-                                    ui.label(
-                                        RichText::new(format!("{}: ", msg.sender))
-                                            .color(Color32::from_rgb(80, 220, 80))
-                                            .strong(),
-                                    );
-                                } else {
-                                    ui.label(
-                                        RichText::new(format!("{}: ", msg.sender))
-                                            .color(Color32::from_rgb(0, 200, 255))
-                                            .strong(),
-                                    );
-                                }
-
-                                // Content
-                                if msg.failed {
-                                    ui.label(
-                                        RichText::new(&msg.content)
-                                            .color(Color32::from_rgb(255, 100, 100))
-                                            .italics(),
-                                    );
-                                } else {
-                                    ui.label(
-                                        RichText::new(&msg.content).color(Color32::from_gray(230)),
-                                    );
-                                }
-                            });
-                        }
-                    });
+                render_messages_panel(ui, &self.state.messages, self.state.auto_scroll);
             });
     }
+}
+
+fn format_short_time(timestamp: &str) -> &str {
+    if timestamp.len() >= 19 {
+        &timestamp[11..19]
+    } else {
+        timestamp
+    }
+}
+
+/// Renders the scrollable chat transcript with WhatsApp-style left/right alignment:
+/// outgoing messages (`is_self`) on the right, incoming messages on the left.
+fn render_messages_panel(
+    ui: &mut egui::Ui,
+    messages: &[crate::client::DisplayMessage],
+    auto_scroll: bool,
+) -> Vec<(bool, egui::Rect)> {
+    let mut rendered_rects = Vec::with_capacity(messages.len());
+
+    egui::ScrollArea::vertical()
+        .auto_shrink([false; 2])
+        .stick_to_bottom(auto_scroll)
+        .show(ui, |ui| {
+            ui.spacing_mut().item_spacing = Vec2::new(4.0, 8.0);
+
+            if messages.is_empty() {
+                ui.add_space(24.0);
+                ui.vertical_centered(|ui| {
+                    ui.label(
+                        RichText::new("No messages yet. Say hello below!")
+                            .color(Color32::from_gray(130))
+                            .italics(),
+                    );
+                });
+                return;
+            }
+
+            for msg in messages {
+                let rect = render_message_bubble(ui, msg);
+                rendered_rects.push((msg.is_self, rect));
+            }
+        });
+
+    rendered_rects
+}
+
+/// Renders a single chat message bubble aligned right for self and left for others.
+fn render_message_bubble(ui: &mut egui::Ui, msg: &crate::client::DisplayMessage) -> egui::Rect {
+    let time_short = format_short_time(&msg.timestamp);
+    let avail_width = ui.available_width().max(80.0);
+    let max_bubble_width = (avail_width * 0.72).clamp(160.0_f32.min(avail_width), avail_width);
+    let inner_pad_x: i8 = 12;
+    let inner_pad_y: i8 = 8;
+    let max_content_width = (max_bubble_width - f32::from(inner_pad_x) * 2.0 - 2.0).max(40.0);
+
+    let (corner_radius, sender_label) = if msg.is_self {
+        (
+            egui::CornerRadius {
+                nw: 12,
+                ne: 4,
+                sw: 12,
+                se: 12,
+            },
+            format!("{} (you)", msg.sender),
+        )
+    } else {
+        (
+            egui::CornerRadius {
+                nw: 4,
+                ne: 12,
+                sw: 12,
+                se: 12,
+            },
+            msg.sender.clone(),
+        )
+    };
+
+    let (fill, stroke, sender_color) = if msg.failed {
+        (
+            Color32::from_rgb(72, 26, 26),
+            Stroke::new(1.0_f32, Color32::from_rgb(185, 70, 70)),
+            Color32::from_rgb(255, 130, 130),
+        )
+    } else if msg.is_self {
+        (
+            Color32::from_rgb(21, 66, 49),
+            Stroke::new(1.0_f32, Color32::from_rgb(46, 128, 92)),
+            Color32::from_rgb(110, 230, 155),
+        )
+    } else {
+        (
+            Color32::from_rgb(38, 44, 54),
+            Stroke::new(1.0_f32, Color32::from_rgb(64, 74, 90)),
+            Color32::from_rgb(80, 210, 255),
+        )
+    };
+
+    let mut header_job = egui::text::LayoutJob::default();
+    header_job.append(
+        &sender_label,
+        0.0,
+        egui::TextFormat {
+            font_id: egui::FontId::proportional(12.5),
+            color: sender_color,
+            ..Default::default()
+        },
+    );
+    header_job.append(
+        &format!("  [{time_short}]"),
+        0.0,
+        egui::TextFormat {
+            font_id: egui::FontId::monospace(10.5),
+            color: Color32::from_gray(155),
+            ..Default::default()
+        },
+    );
+
+    let header_galley = egui::WidgetText::from(header_job).into_galley(
+        ui,
+        Some(egui::TextWrapMode::Wrap),
+        max_content_width,
+        egui::TextStyle::Body,
+    );
+
+    let body_rich = if msg.failed {
+        RichText::new(&msg.content)
+            .color(Color32::from_rgb(255, 150, 150))
+            .italics()
+    } else {
+        RichText::new(&msg.content).color(Color32::from_gray(240))
+    };
+
+    let body_galley = egui::WidgetText::from(body_rich).into_galley(
+        ui,
+        Some(egui::TextWrapMode::Wrap),
+        max_content_width,
+        egui::TextStyle::Body,
+    );
+
+    let bubble_inner_width = header_galley
+        .size()
+        .x
+        .max(body_galley.size().x)
+        .min(max_content_width);
+    let bubble_outer_width =
+        (bubble_inner_width + f32::from(inner_pad_x) * 2.0 + 2.0).min(avail_width);
+
+    let mut bubble_rect = egui::Rect::NOTHING;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        if msg.is_self {
+            let left_gap = (avail_width - bubble_outer_width).max(0.0);
+            if left_gap > 0.0 {
+                ui.add_space(left_gap);
+            }
+        }
+
+        let frame_resp = egui::Frame::new()
+            .fill(fill)
+            .stroke(stroke)
+            .corner_radius(corner_radius)
+            .inner_margin(egui::Margin::symmetric(inner_pad_x, inner_pad_y))
+            .show(ui, |ui| {
+                ui.set_width(bubble_inner_width);
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing = Vec2::new(0.0, 3.0);
+                    ui.add(egui::Label::new(header_galley).selectable(true));
+                    ui.add(egui::Label::new(body_galley).selectable(true));
+                });
+            });
+
+        bubble_rect = frame_resp.response.rect;
+    });
+
+    bubble_rect
 }
 
 impl eframe::App for GuiApp {
@@ -547,5 +672,107 @@ impl eframe::App for GuiApp {
             Screen::Login => self.render_login_screen(ctx),
             Screen::Chat => self.render_chat_screen(ctx),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::client::DisplayMessage;
+
+    fn sample_msg(id: &str, sender: &str, content: &str, is_self: bool) -> DisplayMessage {
+        DisplayMessage {
+            id: id.to_string(),
+            sender: sender.to_string(),
+            counter: 0,
+            timestamp: "2026-12-01T14:32:05Z".to_string(),
+            content: content.to_string(),
+            is_self,
+            failed: false,
+        }
+    }
+
+    #[test]
+    fn test_gui_bubbles_align_left_for_peer_and_right_for_self() {
+        let ctx = egui::Context::default();
+        let messages = vec![
+            sample_msg("1", "bob", "Hey there!", false),
+            sample_msg("2", "alice", "Hello Bob!", true),
+        ];
+
+        let mut raw_input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                Vec2::new(720.0, 480.0),
+            )),
+            ..Default::default()
+        };
+        raw_input.focused = true;
+
+        let mut rects = Vec::new();
+        let _ = ctx.run(raw_input, |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| {
+                rects = render_messages_panel(ui, &messages, true);
+            });
+        });
+
+        assert_eq!(rects.len(), 2);
+        let (peer_is_self, peer_rect) = rects[0];
+        let (self_is_self, self_rect) = rects[1];
+
+        assert!(!peer_is_self);
+        assert!(self_is_self);
+
+        // Peer message sits on the left half; self message sits on the right half
+        assert!(
+            peer_rect.min.x < 40.0,
+            "expected peer bubble near left edge, got {peer_rect:?}"
+        );
+        assert!(
+            peer_rect.max.x < 400.0,
+            "expected peer bubble to stay compact on left, got {peer_rect:?}"
+        );
+        assert!(
+            self_rect.min.x > peer_rect.max.x,
+            "expected self bubble ({self_rect:?}) to start strictly to the right of peer bubble ({peer_rect:?})"
+        );
+        assert!(
+            self_rect.max.x > 650.0,
+            "expected self bubble near right edge, got {self_rect:?}"
+        );
+    }
+
+    #[test]
+    fn test_gui_long_messages_wrap_within_bubble_width() {
+        let ctx = egui::Context::default();
+        let long_text = "This is a much longer encrypted chat message designed to verify word wrapping inside both left and right chat bubbles cleanly without spanning across the full panel.";
+        let messages = vec![
+            sample_msg("1", "bob", long_text, false),
+            sample_msg("2", "alice", long_text, true),
+        ];
+
+        let raw_input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                Vec2::new(800.0, 500.0),
+            )),
+            ..Default::default()
+        };
+
+        let mut rects = Vec::new();
+        let _ = ctx.run(raw_input, |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| {
+                rects = render_messages_panel(ui, &messages, true);
+            });
+        });
+
+        assert_eq!(rects.len(), 2);
+        let peer_rect = rects[0].1;
+        let self_rect = rects[1].1;
+
+        assert!(peer_rect.width() <= 600.0);
+        assert!(self_rect.width() <= 600.0);
+        assert!(self_rect.min.x > 180.0);
+        assert!(peer_rect.min.x < self_rect.min.x);
     }
 }
