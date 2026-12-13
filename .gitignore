@@ -7,3 +7,5 @@
 fuzz/corpus/
 fuzz/artifacts/
 fuzz/target/
+index.html
+webApp
