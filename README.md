@@ -13,7 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="https://ibrahist.github.io/ample-chat/"><img src="https://img.shields.io/badge/Website-ibrahist.github.io%2Fample--chat-0A7F5C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website"></a>
   <img src="https://img.shields.io/badge/Rust-100%25%20Safe-orange?style=for-the-badge&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM-red?style=for-the-badge&logo=letsencrypt" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/Authentication-SRP--6a-blue?style=for-the-badge" alt="SRP-6a">
