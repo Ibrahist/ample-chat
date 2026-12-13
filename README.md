@@ -52,6 +52,19 @@
 
 ---
 
+## 🖥️ Desktop GUI Screenshots (`v0.2.0`)
+
+The native desktop GUI (`ample-chat-gui`, built with `egui` / `eframe`) is available now in **v0.2.0**.
+
+### Encrypted Chat Room (TLS Secure)
+![ample-chat v0.2.0 Desktop GUI - TLS Encrypted Chat](assets/screenshots/gui-chat-tls.jpg)
+
+| Zero-Knowledge SRP-6a Login & TLS Setup | Plaintext Transport Security Warning |
+| :---: | :---: |
+| ![ample-chat v0.2.0 Desktop GUI - Login Screen](assets/screenshots/gui-login.jpg) | ![ample-chat v0.2.0 Desktop GUI - Plaintext Transport Warning](assets/screenshots/gui-plaintext-warning.jpg) |
+
+---
+
 ## 🛰️ Real Topology & Honest Architecture
 
 The original `cmd-chat` claimed to be "peer-to-peer / no central server". In technical reality, it operated as a relayed client-server architecture where one participant acts as host and other participants connect to that host over HTTP and WebSockets.
